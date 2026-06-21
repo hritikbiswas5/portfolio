@@ -1,0 +1,17 @@
+{
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "about": "About",
+    "blog": "Blog"
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "title": "Hritik Biswas",
+    "subtitle": "Automation & Robotics student building intelligent systems, software, and robots.",
+    "cta": "View Projects"
+  },
+  "meta": {
+    "description": "Personal portfolio of Hritik Biswas — Automation & Robotics student at TU Dortmund."
+  }
+}
