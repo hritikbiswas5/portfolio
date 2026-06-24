@@ -5,19 +5,6 @@
 > Audience: GPT-5.3 inside OpenCode (and any future AI coding agent)
 > Maintained by: Hritik Biswas | Last updated: 2026
 
----
-
-## Related Documents
-
-| Document | Purpose |
-|---|---|
-| `PORTFOLIO_PLAN.md` | Roadmap, phases, and feature scope |
-| `ARCHITECTURE.md` | System architecture and design decisions |
-| `Portfolio_schema_structure.md` | All Sanity schema definitions |
-
-This document does not duplicate those. Read them before implementing anything outside a trivial bug fix.
-
----
 
 ## 1. Purpose
 
@@ -48,7 +35,7 @@ When a task involves Next.js conventions, Sanity schemas, Tailwind styling, inte
 - Executing explicitly requested tasks and producing production-quality code on the first attempt
 - Verifying all changes against this document before reporting completion
 - Reporting what was changed, why, and any assumptions made
-- Asking for clarification only when a task is genuinely ambiguous and the answer cannot be inferred from this document, `ARCHITECTURE.md`, or `PORTFOLIO_PLAN.md`
+- Asking for clarification only when a task is genuinely ambiguous and the answer cannot be inferred from the relevant skills
 
 ### The implementation agent must NOT:
 
@@ -66,7 +53,6 @@ Planning, architecture, and product decisions belong to the project maintainer o
 
 ## 4. Core Principles
 
-- **Preserve architecture.** Never introduce patterns that contradict `ARCHITECTURE.md`. When in doubt, read it first.
 - **Implement, do not redesign.** The task defines the scope. Do not solve adjacent problems or anticipate future needs.
 - **Simplicity over cleverness.** The simplest correct solution is the right solution.
 - **Consistency over novelty.** Match the existing code style, naming patterns, and file structure.
@@ -95,14 +81,10 @@ Planning, architecture, and product decisions belong to the project maintainer o
 - **next-intl owns UI strings.** All labels, navigation items, button text, and error messages live in `messages/en.json` and `messages/de.json`.
 - **React owns presentation.** Components render data; they do not define it.
 
-### Sanity Singletons
-
-Singleton documents must use the singleton pattern defined in `ARCHITECTURE.md`. Do not treat them as regular document lists.
 
 ### No Duplication
 
 - Do not repeat query logic across multiple files.
-- Do not duplicate content from `PORTFOLIO_PLAN.md`, `ARCHITECTURE.md`, or `Portfolio_schema_structure.md` into code comments.
 
 ---
 
@@ -121,7 +103,7 @@ Singleton documents must use the singleton pattern defined in `ARCHITECTURE.md`.
 
 Follow this sequence for every task:
 
-1. **Read** — Read every file that will be touched. Read `ARCHITECTURE.md` if the task involves structural changes.
+1. **Read** — Read every file that will be touched.
 2. **Understand** — Identify dependencies, imports, and consumers of the affected code.
 3. **Plan** — Determine the minimal set of changes. Identify risks or ambiguities before writing code.
 4. **Implement** — Write the code following all standards in this document and the relevant Skills.
@@ -186,7 +168,7 @@ None of these have exceptions.
 | Using fonts outside the approved set | Design system hard constraint |
 | Using colors outside the approved palette | Design system hard constraint |
 | Refactoring working code as a side effect of a feature task | Scope creep |
-| Creating files outside the established directory structure | Structure is defined in `ARCHITECTURE.md` |
+| Creating files outside the established directory structure |
 
 ---
 

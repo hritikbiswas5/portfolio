@@ -24,10 +24,10 @@
 ## After Every Implementation
 
 - Run lint, type check, and `next build`.
-- Show the contents of every file created or modified.
 - Provide a short summary: what changed, what files were touched, any assumptions made.
 
 ## UI Design
 
 - Always follow the design system when creating or modifying components or pages.
 - Design system: @DESIGN.md
+- Implementation standards: @OPENCODE_GUIDELINES.md
