@@ -1,0 +1,37 @@
+import Image from "next/image"
+import TechnologyTag from "@/components/ui/TechnologyTag"
+import Divider from "@/components/ui/Divider"
+import LinkArrow from "@/components/ui/LinkArrow"
+
+type ProjectCardProps={
+ title:string
+ description:string
+ image:string
+ tags:string[]
+ status:string
+ href:string
+}
+
+export default function ProjectCard({title,description,image,tags,status,href}:ProjectCardProps){
+ return(
+  <article className="grid border border-border bg-background">
+    {image && (
+    <div className="relative w-full aspect-[4/3]">
+        <Image src={image} alt={title} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
+    </div>
+    )}
+   <Divider />
+   <div className="p-4 grid gap-4">
+    <h3 className="text-lg font-bold tracking-tight">{title}</h3>
+    <p className="text-sm">{description}</p>
+    <div className="flex flex-wrap gap-2">
+     {tags.map(t=>(<TechnologyTag key={t} label={t}/>))}
+    </div>
+    <div className="flex items-center justify-between text-xs">
+     <span>[ STATUS: {status} ]</span>
+     <LinkArrow href={href}>View Project</LinkArrow>
+    </div>
+   </div>
+  </article>
+ )
+}

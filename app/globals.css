@@ -1,8 +1,13 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tw-animate-css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@source inline("{grid-cols,gap}-{1,2,3,4,6,12}");
+@custom-variant dark (&:is(.dark *));
 
 :root {
+  /* Portfolio design tokens */
   --color-bg: #080808;
   --color-surface: #0F0F0F;
   --color-border: #1E1E1E;
@@ -11,12 +16,72 @@
   --color-accent: #2D7EFF;
   --color-accent-dim: #1A4799;
   --color-danger: #FF3B00;
+
+  /* shadcn semantic tokens — mapped to portfolio values */
+  --background: #080808;
+  --foreground: #F0F0F0;
+  --card: #0F0F0F;
+  --card-foreground: #F0F0F0;
+  --popover: #0F0F0F;
+  --popover-foreground: #F0F0F0;
+  --primary: #2D7EFF;
+  --primary-foreground: #080808;
+  --secondary: #0F0F0F;
+  --secondary-foreground: #F0F0F0;
+  --muted: #0F0F0F;
+  --muted-foreground: #555555;
+  --accent: #2D7EFF;
+  --accent-foreground: #080808;
+  --destructive: #FF3B00;
+  --border: #1E1E1E;
+  --input: #1E1E1E;
+  --ring: #2D7EFF;
+  --radius: 0px;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-border: var(--color-border);
+  --color-text: var(--color-text);
+  --color-muted: var(--color-muted);
+  --color-accent: var(--color-accent);
+  --color-accent-dim: var(--color-accent-dim);
+  --color-danger: var(--color-danger);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  border-radius: 0 !important;
 }
 
 html,
@@ -27,20 +92,26 @@ body {
   padding: 0;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-space-grotesk);
-}
-
 body {
   font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
 }
 
-code,
-.mono {
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-space-grotesk);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+
+code, .mono {
   font-family: var(--font-jetbrains-mono);
 }
 
-* {
-  border-radius: 2px;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }
-
