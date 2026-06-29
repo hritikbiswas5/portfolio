@@ -1,10 +1,14 @@
 import '../globals.css'
 import { notFound } from 'next/navigation'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, setRequestLocale } from 'next-intl/server'
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { hasLocale } from 'next-intl'
 import { routing } from '../../i18n/routing'
 import { spaceGrotesk, inter, jetbrainsMono } from '../../lib/fonts'
+import Navbar from '../../components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
+import { siteSettingsQuery } from '@/lib/queries'
+import client from '@/lib/sanity'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -20,6 +24,8 @@ export default async function LocaleLayout({ children, params }) {
   }
 
   const messages = await getMessages()
+  const t = await getTranslations('navigation')
+  const settings = await client.fetch(siteSettingsQuery)
 
   return (
     <html
@@ -28,7 +34,28 @@ export default async function LocaleLayout({ children, params }) {
     >
       <body>
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <Navbar
+            locale={locale}
+            links={[
+              {
+                label: t('projects'),
+                href: `/${locale}/projects`,
+              },
+              {
+                label: t('about'),
+                href: `/${locale}/about`,
+              },
+            ]}
+          />
+          <main>
+            {children}
+          </main>
+          <Footer
+            footerText={settings?.footerText}
+            copyright={settings?.copyright}
+            github={settings?.github}
+            linkedin={settings?.linkedin}
+          />
         </NextIntlClientProvider>
       </body>
     </html>

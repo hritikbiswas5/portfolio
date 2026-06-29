@@ -35,27 +35,27 @@ project card layout, editorial detail pages, and footer structure
 
 ## Tokens
 
-All tokens live in `app/globals.css` under `@theme inline`.
+All tokens live in `app/globals.css` under `:root` and are mapped to Tailwind via `@theme inline` with a `brand-` prefix.
 
-| Token | Value | Usage |
-|---|---|---|
-| `--color-bg` | `#080808` | Page canvas |
-| `--color-surface` | `#0F0F0F` | Cards and panels |
-| `--color-border` | `#1E1E1E` | All borders and dividers |
-| `--color-text` | `#F0F0F0` | Primary text |
-| `--color-muted` | `#555555` | Labels, metadata, secondary copy |
-| `--color-accent` | `#2D7EFF` | CTAs, active states, links |
-| `--color-accent-dim` | `#1A4799` | Accent hover state |
-| `--color-danger` | `#FF3B00` | Easter eggs only |
+| Token | Tailwind Class | Value | Usage |
+|---|---|---|---|
+| `--color-brand-bg` | `bg-brand-bg` | `#080808` | Page canvas |
+| `--color-brand-surface` | `bg-brand-surface` | `#0F0F0F` | Cards and panels |
+| `--color-brand-border` | `border-brand-border` | `#1E1E1E` | All borders and dividers |
+| `--color-brand-text` | `text-brand-text` | `#F0F0F0` | Primary text |
+| `--color-brand-muted` | `text-brand-muted` | `#555555` | Labels, metadata, secondary copy |
+| `--color-brand-accent` | `text-brand-accent` | `#2D7EFF` | CTAs, active states, links |
+| `--color-brand-accent-dim` | `text-brand-accent-dim` | `#1A4799` | Accent hover state |
+| `--color-brand-terminal` | `text-brand-terminal` | `#1bff80` | Scanlines, cursor blink, glitch effects, status indicators only |
+| `--color-brand-danger` | `text-brand-danger` | `#FF3B00` | Easter eggs only |
 
 Font tokens:
 
-| Token | Font | Usage |
-|---|---|---|
-| `--font-display` | Space Grotesk | All headings |
-| `--font-body` | Inter | Body copy, descriptions, labels |
-| `--font-mono` | JetBrains Mono | Tags, metadata, nav, code |
-
+| Token | Tailwind Class | Font | Usage |
+|---|---|---|---|
+| `--font-heading` | `font-heading` | Space Grotesk | All headings |
+| `--font-sans` | `font-sans` | Inter | Body copy, descriptions, labels |
+| `--font-mono` | `font-mono` | JetBrains Mono | Tags, metadata, nav, code |
 ---
 
 ## Typography

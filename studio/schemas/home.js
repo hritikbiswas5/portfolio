@@ -1,4 +1,4 @@
-import {defineType, defineField} from 'sanity'
+  import {defineType, defineField} from 'sanity'
 
 export default defineType({
   name:'home',
@@ -9,7 +9,7 @@ export default defineType({
     defineField({name:'heroSubheading',type:'string'}),
     defineField({name:'heroDescription',type:'text'}),
     defineField({name:'primaryCtaLabel',type:'string'}),
-    defineField({name:'primaryCtaLink',type:'url'}),
+    defineField({name:'primaryCtaLink',type:'string'}),
     defineField({name:'building',type:'string'}),
     defineField({name:'learning',type:'string'}),
     defineField({name:'lookingFor',type:'string'}),

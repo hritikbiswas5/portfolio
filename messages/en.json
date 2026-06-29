@@ -1,6 +1,5 @@
 {
-  "nav": {
-    "home": "Home",
+  "navigation": {
     "projects": "Projects",
     "about": "About",
     "blog": "Blog"

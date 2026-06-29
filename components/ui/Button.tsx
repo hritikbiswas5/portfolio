@@ -8,13 +8,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "border-accent text-accent bg-transparent hover:bg-accent hover:text-bg",
+          "border-accent text-accent bg-transparent hover:bg-accent hover:text-brand-bg",
         secondary:
-          "border-border text-text bg-transparent hover:border-text",
+          "border-brand-border text-brand-text bg-transparent hover:border-brand-text",
         ghost:
-          "border-transparent text-muted hover:text-text hover:border-border",
+          "border-transparent text-brand-muted hover:text-brand-text hover:border-brand-border",
         danger:
-          "border-danger text-danger bg-transparent hover:bg-danger hover:text-bg",
+          "border-danger text-danger bg-transparent hover:bg-danger hover:text-brand-bg",
       },
       size: {
         default: "h-9 px-4 gap-2",

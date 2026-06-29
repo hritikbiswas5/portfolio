@@ -1,6 +1,5 @@
 {
-  "nav": {
-    "home": "Startseite",
+  "navigation": {
     "projects": "Projekte",
     "about": "Über mich",
     "blog": "Blog"

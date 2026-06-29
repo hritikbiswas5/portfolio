@@ -7,7 +7,7 @@ export default function SectionHeader({ label, title, description }: { label: st
       <SectionLabel label={label} />
       <h2 className="text-3xl font-bold">{title}</h2>
       <Divider />
-      {description && <p className="text-muted">{description}</p>}
+      {description && <p className="text-brand-muted">{description}</p>}
     </div>
   )
 }
