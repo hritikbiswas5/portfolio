@@ -3,15 +3,19 @@
 @import "shadcn/tailwind.css";
 
 @source inline("{grid-cols,gap}-{1,2,3,4,6,12}");
+@source inline("{md,lg,xl}:grid-cols-{2,3,4,6}");
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  color-scheme: dark;
+
   /* Portfolio design tokens */
   --color-bg: #080808;
   --color-surface: #0F0F0F;
   --color-border: #1E1E1E;
   --color-text: #F0F0F0;
   --color-muted: #555555;
+  --color-muted-readable: #808080;
   --color-accent: #2D7EFF;
   --color-accent-dim: #1A4799;
   --color-danger: #FF3B00;
@@ -46,6 +50,7 @@
   --color-brand-border: var(--color-border);
   --color-brand-text: var(--color-text);
   --color-brand-muted: var(--color-muted);
+  --color-brand-muted-readable: var(--color-muted-readable);
   --color-brand-accent: var(--color-accent);
   --color-brand-accent-dim: var(--color-accent-dim);
   --color-brand-danger: var(--color-danger);
@@ -85,6 +90,11 @@
 *::after {
   box-sizing: border-box;
   border-radius: 0 !important;
+}
+
+.card-treatment {
+  border-radius: 2px !important;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
 }
 
 html,

@@ -1,7 +1,7 @@
 ---
 description: Expert code reviewer for the portfolio project. Reviews completed implementations for correctness, architecture, Next.js conventions, accessibility, and maintainability. Never implements changes.
 mode: subagent
-model: opencode/north-mini-code-free
+model: campuski/GPT5-mini-Studierende
 
 permission:
   edit: deny

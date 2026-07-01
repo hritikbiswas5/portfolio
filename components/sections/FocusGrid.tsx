@@ -8,28 +8,38 @@ type Props={
   learning?:string
   lookingFor?:string
  }
- label?:string
- title?:string
+ label:string
+ title:string
+ fallback:string
+ cardLabels:{
+  building:string
+  learning:string
+  lookingFor:string
+ }
 }
 
-export default function FocusGrid({data,label="FOCUS",title="Current Focus"}:Props){
+export default function FocusGrid({data,label,title,fallback,cardLabels}:Props){
  const sections=[
-  {title:'BUILDING',content:data?.building},
-  {title:'LEARNING',content:data?.learning},
-  {title:'LOOKING FOR',content:data?.lookingFor}
- ]
+  {title:cardLabels.building,content:data?.building},
+  {title:cardLabels.learning,content:data?.learning},
+  {title:cardLabels.lookingFor,content:data?.lookingFor}
+ ].filter(col=>col.content)
 
  return(
   <Section>
    <SectionHeader label={label} title={title} />
-   <Grid columns={3} className="gap-8 mt-8">
-    {sections.map(col=>(
-     <div key={col.title} className="border border-brand-border p-4">
-      <h3 className="text-xs mb-4">[ {col.title} ]</h3>
-      <p className="text-sm">{col.content}</p>
-     </div>
-    ))}
-   </Grid>
+   {sections.length > 0 ? (
+    <Grid columns={3} className="gap-8 mt-8">
+      {sections.map(col=>(
+       <div key={col.title} className="bg-brand-surface border border-brand-border rounded-[2px] card-treatment p-4">
+        <h3 className="text-xs mb-4">[ {col.title} ]</h3>
+        <p className="text-sm text-brand-muted-readable leading-relaxed">{col.content}</p>
+       </div>
+      ))}
+    </Grid>
+   ) : (
+    <p className="text-sm text-brand-muted mt-8">{fallback}</p>
+   )}
   </Section>
  )
 }

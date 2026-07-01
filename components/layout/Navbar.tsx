@@ -14,7 +14,7 @@ export default function Navbar({ locale, links }: { locale: string; links: { lab
           {links.map((link) => {
             const active = pathname === link.href
             return (
-              <Link key={link.href} href={link.href} className={`font-mono text-xs uppercase tracking-widest transition-colors ${active ? 'text-brand-accent' : 'text-brand-muted hover:text-brand-text'}`}>
+              <Link key={link.href} href={link.href} className={`font-mono text-xs uppercase tracking-widest transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${active ? 'text-brand-accent' : 'text-brand-muted hover:text-brand-text'}`}>
                 {link.label}
               </Link>
             )

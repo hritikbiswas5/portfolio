@@ -12,15 +12,20 @@ type Project={
  href:string
 }
 
-type Props={projects:Project[]}
+type Props={
+ projects:Project[]
+ label:string
+ title:string
+ linkLabel:string
+}
 
-export default function ProjectGrid({projects}:Props){
+export default function ProjectGrid({projects,label,title,linkLabel}:Props){
  return(
   <Section>
-   <SectionHeader label="PROJECTS" title="Selected Work" />
+   <SectionHeader label={label} title={title} />
    <Grid columns={3} className="gap-8 mt-8">
     {projects.map(p=>(
-     <ProjectCard key={p.href} {...p}/>
+     <ProjectCard key={p.href} {...p} linkLabel={linkLabel}/>
     ))}
    </Grid>
   </Section>

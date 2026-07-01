@@ -44,6 +44,7 @@ All tokens live in `app/globals.css` under `:root` and are mapped to Tailwind vi
 | `--color-brand-border` | `border-brand-border` | `#1E1E1E` | All borders and dividers |
 | `--color-brand-text` | `text-brand-text` | `#F0F0F0` | Primary text |
 | `--color-brand-muted` | `text-brand-muted` | `#555555` | Labels, metadata, secondary copy |
+| `--color-brand-muted-readable` | `text-brand-muted-readable` | `#808080` | Meaningful muted informational text |
 | `--color-brand-accent` | `text-brand-accent` | `#2D7EFF` | CTAs, active states, links |
 | `--color-brand-accent-dim` | `text-brand-accent-dim` | `#1A4799` | Accent hover state |
 | `--color-brand-terminal` | `text-brand-terminal` | `#1bff80` | Scanlines, cursor blink, glitch effects, status indicators only |

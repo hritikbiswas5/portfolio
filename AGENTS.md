@@ -1,5 +1,10 @@
 # AGENTS.md
 
+## Skills
+Before implementing, check installed skills for relevance to the current task
+(framework conventions, design audit, etc.) and load any that apply.
+Do not wait to be told which skill to use.
+
 ## Responses
 
 - Keep responses concise and to the point unless asked otherwise.
@@ -23,6 +28,7 @@
 ## After Every Implementation
 
 - Run lint, type check, and `next build`.
+- Run the 'reviewer' sub-agent to verify the implementation.
 - Provide a short summary: what changed, what files were touched, any assumptions made.
 
 ## UI Design

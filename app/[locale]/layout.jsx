@@ -25,6 +25,7 @@ export default async function LocaleLayout({ children, params }) {
 
   const messages = await getMessages()
   const t = await getTranslations('navigation')
+  const footerT = await getTranslations('footer')
   const settings = await client.fetch(siteSettingsQuery)
 
   return (
@@ -55,6 +56,8 @@ export default async function LocaleLayout({ children, params }) {
             copyright={settings?.copyright}
             github={settings?.github}
             linkedin={settings?.linkedin}
+            githubAriaLabel={footerT('githubAriaLabel')}
+            linkedinAriaLabel={footerT('linkedinAriaLabel')}
           />
         </NextIntlClientProvider>
       </body>

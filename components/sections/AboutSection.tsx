@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/Button"
 import Section from "../layout/Section"
+import SectionHeader from "@/components/ui/SectionHeader"
 
 type AboutSectionProps = {
   title?: string
@@ -15,11 +16,8 @@ export default function AboutSection({ title, preview, buttonLabel, locale }: Ab
   return (
     <Section>
       <div className="grid md:grid-cols-2 gap-12">
-        <div className="space-y-4">
-          <div className="font-mono text-brand-muted text-sm uppercase">[ ABOUT ]</div>
-          <h2 className="font-heading uppercase text-brand-text text-3xl md:text-4xl">
-            {title}
-          </h2>
+        <div>
+          <SectionHeader label="ABOUT" title={title} hideDivider />
         </div>
         <div className="space-y-6">
           <p className="font-sans text-brand-muted leading-relaxed">
@@ -33,5 +31,5 @@ export default function AboutSection({ title, preview, buttonLabel, locale }: Ab
         </div>
       </div>
     </Section>
-  ) 
+  )
 }

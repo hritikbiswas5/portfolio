@@ -10,6 +10,34 @@
     "subtitle": "Automation & Robotics student building intelligent systems, software, and robots.",
     "cta": "View Projects"
   },
+  "homepage": {
+    "projects": {
+      "label": "PROJECTS",
+      "title": "Selected Work",
+      "linkLabel": "View Project"
+    },
+    "tech": {
+      "label": "TECH",
+      "title": "Technology Snapshot"
+    },
+    "focus": {
+      "label": "FOCUS",
+      "title": "Current Focus",
+      "fallback": "Focus details are currently unavailable.",
+      "cards": {
+        "building": "BUILDING",
+        "learning": "LEARNING",
+        "lookingFor": "LOOKING FOR"
+      }
+    },
+    "contact": {
+      "resumeLabel": "DOWNLOAD CV"
+    }
+  },
+  "footer": {
+    "githubAriaLabel": "GitHub profile",
+    "linkedinAriaLabel": "LinkedIn profile"
+  },
   "meta": {
     "description": "Personal portfolio of Hritik Biswas — Automation & Robotics student at TU Dortmund."
   }

@@ -1,5 +1,5 @@
 import { Mail, Download } from "lucide-react"
-import { Button } from "@/components/ui/Button"
+import { buttonVariants } from "@/components/ui/Button"
 
 type ContactSectionProps = {
   heading?: string
@@ -7,9 +7,10 @@ type ContactSectionProps = {
   buttonLabel?: string
   email?: string
   resume?: string
+  resumeLabel: string
 }
 
-export default function ContactSection({ heading, description, buttonLabel, email, resume }: ContactSectionProps) {
+export default function ContactSection({ heading, description, buttonLabel, email, resume, resumeLabel }: ContactSectionProps) {
   return (
     <section className="border-t border-b border-brand-border py-20">
       <div className="max-w-screen-xl mx-auto px-6 text-center">
@@ -21,19 +22,15 @@ export default function ContactSection({ heading, description, buttonLabel, emai
         </p>
         <div className="mt-8 flex items-center justify-center gap-4">
           {buttonLabel && email && (
-            <a href={`mailto:${email}`}>
-              <Button variant="primary" className="flex items-center gap-2">
-                <Mail size={16} />
-                {buttonLabel}
-              </Button>
+            <a href={`mailto:${email}`} className={buttonVariants({ variant: "primary", className: "flex items-center gap-2" })}>
+              <Mail size={16} aria-hidden="true" />
+              {buttonLabel}
             </a>
           )}
           {resume && (
-            <a href={resume} target="_blank" rel="noopener noreferrer">
-              <Button variant="secondary" className="flex items-center gap-2">
-                <Download size={16} />
-                DOWNLOAD CV
-              </Button>
+            <a href={resume} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "secondary", className: "flex items-center gap-2" })}>
+              <Download size={16} aria-hidden="true" />
+              {resumeLabel}
             </a>
           )}
         </div>

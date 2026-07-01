@@ -1,4 +1,4 @@
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import HeroSection from '@/components/sections/HeroSection'
 import FocusGrid from '@/components/sections/FocusGrid'
 import TechSnapshot from '@/components/sections/TechSnapshot'
@@ -12,10 +12,11 @@ export default async function HomePage({ params }) {
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [home, settings, featuredProjects] = await Promise.all([
+  const [home, settings, featuredProjects, t] = await Promise.all([
     client.fetch(homeQuery),
     client.fetch(siteSettingsQuery),
-    client.fetch(featuredProjectsQuery)
+    client.fetch(featuredProjectsQuery),
+    getTranslations('homepage')
   ])
 
   const heroData = {
@@ -53,24 +54,44 @@ export default async function HomePage({ params }) {
   }))
 
   return (
-    <main>
+    <>
       <HeroSection {...heroData} />
-      <FocusGrid data={focusData} />
+      <FocusGrid
+        data={focusData}
+        label={t('focus.label')}
+        title={t('focus.title')}
+        fallback={t('focus.fallback')}
+        cardLabels={{
+          building: t('focus.cards.building'),
+          learning: t('focus.cards.learning'),
+          lookingFor: t('focus.cards.lookingFor')
+        }}
+      />
       <AboutSection
         title={home?.aboutTitle}
         preview={home?.aboutPreview}
         buttonLabel={home?.aboutButtonLabel}
         locale={locale}
       />
-      <TechSnapshot tags={techTags} />
-      <ProjectGrid projects={projects} />
+      <TechSnapshot
+        tags={techTags}
+        label={t('tech.label')}
+        title={t('tech.title')}
+      />
+      <ProjectGrid
+        projects={projects}
+        label={t('projects.label')}
+        title={t('projects.title')}
+        linkLabel={t('projects.linkLabel')}
+      />
       <ContactSection
         heading={home?.contactHeading}
         description={home?.contactDescription}
         buttonLabel={home?.contactButtonLabel}
         email={email}
         resume={settings?.resume}
+        resumeLabel={t('contact.resumeLabel')}
       />
-    </main>
+    </>
   )
 }

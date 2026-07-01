@@ -2,7 +2,7 @@
 
 > **AI Developer Handbook — Implementation Standards & Behavior**
 >
-> Audience: GPT-5.3 inside OpenCode (and any future AI coding agent)
+> Audience: GPT-5.5 inside OpenCode (and any future AI coding agent)
 > Maintained by: Hritik Biswas | Last updated: 2026
 
 
@@ -114,7 +114,7 @@ Follow this sequence for every task:
 
 ## 8. Verification Checklist
 
-Complete before reporting any task as done.
+Complete before reporting any task as done. Verification is always run as part of every task — no exceptions, no external confirmation required to proceed. The response must state which verifier was used and its verdict (pass, or fail with specific issues). If issues were flagged, list each one and how it was resolved. If none were flagged, state that explicitly — do not silently omit the verification step from the report.
 
 - [ ] Only requested files were modified
 - [ ] No files renamed, moved, or deleted without instruction

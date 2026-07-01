@@ -10,6 +10,34 @@
     "subtitle": "Student für Automation und Robotik, der intelligente Systeme, Software und Roboter entwickelt.",
     "cta": "Projekte ansehen"
   },
+  "homepage": {
+    "projects": {
+      "label": "PROJEKTE",
+      "title": "Ausgewählte Arbeiten",
+      "linkLabel": "Projekt ansehen"
+    },
+    "tech": {
+      "label": "TECH",
+      "title": "Technologie-Überblick"
+    },
+    "focus": {
+      "label": "FOKUS",
+      "title": "Aktueller Fokus",
+      "fallback": "Fokusdetails sind derzeit nicht verfügbar.",
+      "cards": {
+        "building": "ENTWICKLUNG",
+        "learning": "LERNEN",
+        "lookingFor": "GESUCHT"
+      }
+    },
+    "contact": {
+      "resumeLabel": "CV HERUNTERLADEN"
+    }
+  },
+  "footer": {
+    "githubAriaLabel": "GitHub-Profil",
+    "linkedinAriaLabel": "LinkedIn-Profil"
+  },
   "meta": {
     "description": "Persönliches Portfolio von Hritik Biswas — Student für Automation und Robotik an der TU Dortmund."
   }
