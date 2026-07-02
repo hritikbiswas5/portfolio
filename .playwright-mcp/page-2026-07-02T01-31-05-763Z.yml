@@ -1,0 +1,113 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - link "Projekte" [ref=e5] [cursor=pointer]:
+          - /url: /de/projects
+        - link "Über mich" [ref=e6] [cursor=pointer]:
+          - /url: /de/about
+      - button "EN" [ref=e7]
+  - main [ref=e8]:
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - heading "HRITIK BISWAS" [level=1] [ref=e12]
+        - generic [ref=e13]:
+          - paragraph [ref=e15]: Automation & Robotics Engineer
+          - paragraph [ref=e18]: Master's student at TU Dortmund building systems at the intersection of robotics, software, and industrial automation.
+          - link "VIEW PROJECTS" [ref=e20] [cursor=pointer]:
+            - /url: /projects
+      - paragraph [ref=e23]: "STATUS: Available for Werkstudent positions and internships · ORT: Dortmund, North Rhine-Westphalia, Germany · REV 1.0"
+    - generic [ref=e24]: "01"
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: "[FOKUS]"
+        - heading "Aktueller Fokus" [level=2] [ref=e29]
+      - generic [ref=e31]:
+        - generic [ref=e33]:
+          - heading "[ ENTWICKLUNG ]" [level=3] [ref=e34]
+          - paragraph [ref=e35]: A distributed digital twin platform for electrical grid simulation
+        - generic [ref=e37]:
+          - heading "[ LERNEN ]" [level=3] [ref=e38]
+          - paragraph [ref=e39]: ROS2, Docker, and distributed systems architecture
+        - generic [ref=e41]:
+          - heading "[ GESUCHT ]" [level=3] [ref=e42]
+          - paragraph [ref=e43]: Werkstudent or internship in robotics, automation, or embedded systems
+    - generic [ref=e46]:
+      - generic [ref=e48]:
+        - generic [ref=e49]: "[ÜBER MICH]"
+        - heading "ABOUT ME" [level=2] [ref=e50]
+      - generic [ref=e51]:
+        - paragraph [ref=e52]: Automation and Robotics student at TU Dortmund with a background in electrical engineering and industrial software. I build systems that are precise, maintainable, and grounded in real engineering problems.
+        - link "READ MORE" [ref=e53] [cursor=pointer]:
+          - /url: /de/about
+    - generic [ref=e54]: "02"
+    - generic [ref=e56]:
+      - generic [ref=e57]:
+        - generic [ref=e58]: "[TECH]"
+        - heading "Technologie-Überblick" [level=2] [ref=e59]
+      - generic [ref=e62]:
+        - generic [ref=e64]: Python
+        - generic [ref=e66]: ROS2
+        - generic [ref=e68]: Docker
+        - generic [ref=e70]: FastAPI
+        - generic [ref=e72]: TypeScript
+        - generic [ref=e74]: Next.js
+        - generic [ref=e76]: C++
+        - generic [ref=e78]: LabVIEW
+        - generic [ref=e80]: SQL
+        - generic [ref=e82]: Linux
+        - generic [ref=e84]: Python
+        - generic [ref=e86]: ROS2
+        - generic [ref=e88]: Docker
+        - generic [ref=e90]: FastAPI
+        - generic [ref=e92]: TypeScript
+        - generic [ref=e94]: Next.js
+        - generic [ref=e96]: C++
+        - generic [ref=e98]: LabVIEW
+        - generic [ref=e100]: SQL
+        - generic [ref=e102]: Linux
+    - generic [ref=e104]:
+      - generic [ref=e105]:
+        - generic [ref=e106]: "[PROJEKTE]"
+        - heading "Ausgewählte Arbeiten" [level=2] [ref=e107]
+      - article [ref=e111]:
+        - generic [ref=e113]:
+          - heading "SIMAAS – Distributed Digital Twin Platform for Electrical Grids" [level=3] [ref=e114]
+          - paragraph [ref=e115]: A distributed digital twin platform for electrical grid simulation built for IEEE and TU Dortmund.
+          - generic [ref=e116]:
+            - generic [ref=e117]: Python
+            - generic [ref=e118]: FastAPI
+            - generic [ref=e119]: Streamlit
+            - generic [ref=e120]: Docker
+            - generic [ref=e121]: GarageHQ
+            - generic [ref=e122]: Boto3
+            - generic [ref=e123]: Celery
+            - generic [ref=e124]: RabbitMQ
+            - generic [ref=e125]: Jinja2
+          - generic [ref=e126]:
+            - generic [ref=e127]: "[ STATUS: Completed ]"
+            - link "Projekt ansehen →" [ref=e128] [cursor=pointer]:
+              - /url: /de/projects/simaas
+    - generic [ref=e131]:
+      - heading "LET'S WORK TOGETHER" [level=2] [ref=e132]
+      - paragraph [ref=e133]: Open to Werkstudent positions, internships, and research collaborations in robotics and automation.
+      - generic [ref=e134]:
+        - link "GET IN TOUCH" [ref=e135] [cursor=pointer]:
+          - /url: mailto:hritik.biswas44@gmail.com
+          - img [ref=e136]
+          - text: GET IN TOUCH
+        - link "CV HERUNTERLADEN" [ref=e139] [cursor=pointer]:
+          - /url: https://cdn.sanity.io/files/36bhn15z/production/a94c583271c3ad7a6e8b0f05f32bccb74422ca1f.pdf
+          - img [ref=e140]
+          - text: CV HERUNTERLADEN
+  - contentinfo [ref=e143]:
+    - generic [ref=e144]:
+      - generic [ref=e145]: © 2026 Hritik Biswas
+      - generic [ref=e146]: Built with Next.js and Sanity. Designed with intent.
+      - generic [ref=e147]:
+        - link "GitHub-Profil" [ref=e148] [cursor=pointer]:
+          - /url: https://github.com/hritikbiswas5
+          - img [ref=e149]
+        - link "LinkedIn-Profil" [ref=e151] [cursor=pointer]:
+          - /url: https://linkedin.com/in/hritikbiswas
+          - img [ref=e152]

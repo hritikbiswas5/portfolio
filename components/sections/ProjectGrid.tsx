@@ -17,15 +17,16 @@ type Props={
  label:string
  title:string
  linkLabel:string
+ statusLabel:string
 }
 
-export default function ProjectGrid({projects,label,title,linkLabel}:Props){
+export default function ProjectGrid({projects,label,title,linkLabel,statusLabel}:Props){
  return(
-  <Section>
+   <Section spacing="primary">
    <SectionHeader label={label} title={title} />
    <Grid columns={3} className="gap-8 mt-8">
     {projects.map(p=>(
-     <ProjectCard key={p.href} {...p} linkLabel={linkLabel}/>
+      <ProjectCard key={p.href} {...p} linkLabel={linkLabel} statusLabel={statusLabel}/>
     ))}
    </Grid>
   </Section>

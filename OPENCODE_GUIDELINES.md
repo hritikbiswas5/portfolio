@@ -103,12 +103,23 @@ Planning, architecture, and product decisions belong to the project maintainer o
 
 Follow this sequence for every task:
 
+## 7. Implementation Workflow
+
+Follow this sequence for every task:
+
 1. **Read** — Read every file that will be touched.
 2. **Understand** — Identify dependencies, imports, and consumers of the affected code.
 3. **Plan** — Determine the minimal set of changes. Identify risks or ambiguities before writing code.
 4. **Implement** — Write the code following all standards in this document and the relevant Skills.
 5. **Verify** — Complete the verification checklist (Section 8) before reporting done.
-6. **Report** — Follow the response format in Section 9.
+6. **Review Gate** — Invoke the Reviewer subagent (and Visual-Reviewer if UI changed). A task is NOT complete
+   until the Reviewer's Verdict is PASS or PASS WITH NOTES with no Critical Issues remaining.
+   - If Verdict is FAIL or Critical Issues are listed, return to step 4 and address every listed item.
+   - Do not report a task as done while any Critical Issue is open, regardless of your own assessment of severity.
+   - You may not overrule, downgrade, or dismiss a Critical Issue. If you believe a flagged issue is incorrect,
+     report it as an open disagreement in step 7 — do not mark the task complete.
+7. **Report** — Follow the response format in Section 9. If step 6 produced unresolved issues or disagreements,
+   they must appear in the report; the task cannot be labeled "complete" or "passed" if any remain.
 
 ---
 
@@ -139,8 +150,12 @@ After completing a task, respond with exactly:
 
 1. **Summary** — One to three sentences describing what was implemented.
 2. **Modified Files** — List every file that was created or modified.
-3. **Assumptions** — List any assumptions made. Omit if none.
-4. **Verification** — Confirm the checklist in Section 8 was completed. Note anything that could not be verified automatically.
+3. **Review Status** — Reviewer verdict and Visual-Reviewer verdict (if applicable), verbatim. State "N/A" only if
+   the review step could not run, and explain why — this is never a substitute for a PASS.
+4. **Assumptions** — List any assumptions made. Omit if none.
+5. **Verification** — Confirm the checklist in Section 8 was completed. Note anything that could not be verified automatically.
+
+A task must never be reported as "complete," "passed," or "done" if Review Status shows unresolved Critical Issues.
 
 Do not:
 - Explain how frameworks or libraries work unless directly relevant to the task

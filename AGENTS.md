@@ -28,7 +28,8 @@ Do not wait to be told which skill to use.
 ## After Every Implementation
 
 - Run lint, type check, and `next build`.
-- Run the 'reviewer' sub-agent to verify the implementation.
+- Run the 'reviewer' sub-agent to verify code correctness against OPENCODE_GUIDELINES.md.
+- Run the 'visual-reviewer' sub-agent (Playwright MCP) to verify rendered UI against DESIGN.md, testing both EN and DE routes.
 - Provide a short summary: what changed, what files were touched, any assumptions made.
 
 ## UI Design

@@ -1,4 +1,5 @@
 import { Mail, Download } from "lucide-react"
+import Section from "@/components/layout/Section"
 import { buttonVariants } from "@/components/ui/Button"
 
 type ContactSectionProps = {
@@ -12,12 +13,12 @@ type ContactSectionProps = {
 
 export default function ContactSection({ heading, description, buttonLabel, email, resume, resumeLabel }: ContactSectionProps) {
   return (
-    <section className="border-t border-b border-brand-border py-20">
-      <div className="max-w-screen-xl mx-auto px-6 text-center">
+    <Section spacing="secondary">
+      <div className="text-center">
         <h2 className="font-heading uppercase text-brand-text text-3xl md:text-4xl">
           {heading}
         </h2>
-        <p className="font-sans text-brand-muted max-w-xl mx-auto mt-4">
+        <p className="font-sans text-brand-muted text-base md:text-lg max-w-xl mx-auto mt-4">
           {description}
         </p>
         <div className="mt-8 flex items-center justify-center gap-4">
@@ -35,6 +36,6 @@ export default function ContactSection({ heading, description, buttonLabel, emai
           )}
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

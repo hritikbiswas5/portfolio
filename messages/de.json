@@ -14,11 +14,24 @@
     "projects": {
       "label": "PROJEKTE",
       "title": "Ausgewählte Arbeiten",
-      "linkLabel": "Projekt ansehen"
+      "linkLabel": "Projekt ansehen",
+      "statusLabel": "STATUS"
+    },
+    "metadata": {
+      "statusLabel": "STATUS",
+      "locationLabel": "ORT",
+      "revision": "REV 1.0"
+    },
+    "sectionIndexes": {
+      "focus": "01",
+      "tech": "02"
     },
     "tech": {
       "label": "TECH",
       "title": "Technologie-Überblick"
+    },
+    "about": {
+      "label": "ÜBER MICH"
     },
     "focus": {
       "label": "FOKUS",
@@ -28,7 +41,9 @@
         "building": "ENTWICKLUNG",
         "learning": "LERNEN",
         "lookingFor": "GESUCHT"
-      }
+      },
+      "readMore": "Mehr lesen",
+      "showLess": "Weniger anzeigen"
     },
     "contact": {
       "resumeLabel": "CV HERUNTERLADEN"

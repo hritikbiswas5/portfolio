@@ -8,6 +8,14 @@ import ContactSection from '@/components/sections/ContactSection'
 import client from '@/lib/sanity'
 import { homeQuery, siteSettingsQuery, featuredProjectsQuery } from '@/lib/queries'
 
+function SectionIndex({ children }) {
+  return (
+    <div aria-hidden="true" className="mx-auto max-w-[1440px] px-6 py-8 font-mono text-[clamp(4rem,12vw,10rem)] leading-none text-brand-muted">
+      {children}
+    </div>
+  )
+}
+
 export default async function HomePage({ params }) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -28,9 +36,9 @@ export default async function HomePage({ params }) {
       href: home?.primaryCtaLink
     },
     metadata: [
-      `STATUS: ${settings?.status}`,
-      `LOC: ${settings?.location}`,
-      'REV 1.0'
+      `${t('metadata.statusLabel')}: ${settings?.status}`,
+      `${t('metadata.locationLabel')}: ${settings?.location}`,
+      t('metadata.revision')
     ]
   }
 
@@ -56,6 +64,7 @@ export default async function HomePage({ params }) {
   return (
     <>
       <HeroSection {...heroData} />
+      <SectionIndex>{t('sectionIndexes.focus')}</SectionIndex>
       <FocusGrid
         data={focusData}
         label={t('focus.label')}
@@ -71,8 +80,10 @@ export default async function HomePage({ params }) {
         title={home?.aboutTitle}
         preview={home?.aboutPreview}
         buttonLabel={home?.aboutButtonLabel}
+        label={t('about.label')}
         locale={locale}
       />
+      <SectionIndex>{t('sectionIndexes.tech')}</SectionIndex>
       <TechSnapshot
         tags={techTags}
         label={t('tech.label')}
@@ -83,6 +94,7 @@ export default async function HomePage({ params }) {
         label={t('projects.label')}
         title={t('projects.title')}
         linkLabel={t('projects.linkLabel')}
+        statusLabel={t('projects.statusLabel')}
       />
       <ContactSection
         heading={home?.contactHeading}

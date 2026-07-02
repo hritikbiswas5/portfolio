@@ -11,7 +11,6 @@
 - **Framework:** Next.js 16 App Router + React
 - **Styling:** Tailwind CSS v4 via `@theme inline` in `app/globals.css`
 - **Components:** shadcn/ui primitives in `components/ui`, visually overridden
-- **Icons:** Lucide React
 - **Fonts:** Space Grotesk for display, Inter for body, JetBrains Mono for labels and code
 - **Utilities:** `cn()` from `@/lib/utils`
 
@@ -164,7 +163,9 @@ Spacing: `py-24` desktop, `py-14` mobile. Card gaps: `gap-6`.
 - Card hover: `y: -2px`, `200ms`
 - Button hover: background fill, `150ms`
 - Always check `useReducedMotion()` — render instantly when true
-- No looping animations anywhere
+- No looping animations anywhere except continuous scroll/marquee effects
+  for content-carrying elements (e.g. tech lists, logo strips). These must
+  pause on hover/focus and be disabled under `prefers-reduced-motion`.
 
 ---
 
