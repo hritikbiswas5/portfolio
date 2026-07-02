@@ -13,6 +13,8 @@
 # testing
 /coverage
 .playwright-mcp/
+playwright-report/
+test-results/
 
 # next.js
 /.next/
@@ -41,3 +43,13 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env.local
+
+# Impeccable runtime state
+.impeccable/live/
+
+# Codex
+.codex/
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
