@@ -16,7 +16,7 @@ const spacingClasses = {
 export default function Section({ id, children, className = '', spacing = 'default' }: SectionProps) {
   return (
     <section id={id} className={`border-t border-b border-brand-border ${spacingClasses[spacing]} ${className}`}>
-      <div className="max-w-[1440px] mx-auto px-6">
+      <div className="max-w-360 mx-auto px-6">
         {children}
       </div>
     </section>

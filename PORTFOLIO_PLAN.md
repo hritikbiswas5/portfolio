@@ -86,8 +86,8 @@ Neo-Brutalist Cyber-Industrial
 ## Core Design Rules
 
 -   Maximum border radius: 2px
--   No gradients
--   No shadows
+-   Avoid visible gradient-based visual styling. CSS gradients (e.g. repeating-linear-gradient) may be used as implementation techniques for subtle engineering textures, grids, masks, or other non-decorative effects, provided they do not read as visible gradients.
+-   Avoid decorative drop shadows. Extremely subtle shadows may be used only when necessary to establish depth between overlapping surfaces.     Shadows should never become a visual feature.
 -   No glow effects
 -   Borders define structure
 -   Motion supports usability

@@ -130,8 +130,7 @@ Complete before reporting any task as done. Verification is always run as part o
 - [ ] Only requested files were modified
 - [ ] No files renamed, moved, or deleted without instruction
 - [ ] No dependencies added or updated
-- [ ] No architecture changes introduced
-- [ ] No hardcoded portfolio content in JSX
+- [ ] No hardcoded portfolio content
 - [ ] No inline GROQ outside `lib/queries.js`
 - [ ] All new UI strings added to both `en.json` and `de.json`
 - [ ] No placeholder, TODO, or debugging code left in
@@ -177,8 +176,8 @@ None of these have exceptions.
 | Hardcoding portfolio content in JSX | Sanity owns all content |
 | Writing GROQ queries outside `lib/queries.js` | Centralization is a hard rule |
 | Adding TODO, placeholder, or debugging code | All shipped code must be production-quality |
+|Do not introduce new architectural patterns unless they are explicitly requested or clearly justified by the implementation plan.
 | Renaming or deleting files without instruction | Breaks imports and git history |
-| Introducing new architectural patterns | Architecture is decided by the orchestrator |
 | Adding shadows, gradients, glow, or border radius > 2px | Design system hard constraints |
 | Using fonts outside the approved set | Design system hard constraint |
 | Using colors outside the approved palette | Design system hard constraint |

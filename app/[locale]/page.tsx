@@ -1,3 +1,6 @@
+import { hasLocale } from 'next-intl'
+import { routing } from '@/i18n/routing'
+import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import HeroSection from '@/components/sections/HeroSection'
 import FocusGrid from '@/components/sections/FocusGrid'
@@ -10,15 +13,23 @@ import { homeQuery, siteSettingsQuery, featuredProjectsQuery } from '@/lib/queri
 
 function SectionIndex({ children }) {
   return (
-    <div aria-hidden="true" className="mx-auto max-w-[1440px] px-6 py-8 font-mono text-[clamp(4rem,12vw,10rem)] leading-none text-brand-muted">
+    <div aria-hidden="true" className="mx-auto max-w-360 px-6 py-8 font-mono text-[clamp(4rem,12vw,10rem)] leading-none text-brand-muted">
       {children}
     </div>
   )
 }
 
-export default async function HomePage({ params }) {
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
   const { locale } = await params
   setRequestLocale(locale)
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound()
+  }
 
   const [home, settings, featuredProjects, t] = await Promise.all([
     client.fetch(homeQuery),

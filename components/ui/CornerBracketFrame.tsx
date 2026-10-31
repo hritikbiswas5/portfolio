@@ -28,12 +28,17 @@ export default function CornerBracketFrame({ children, className = "" }: CornerB
   return (
     <motion.div
       layout
+      variants={{
+      rest: { y: 0 },
+      active: { y: -4 }
+      }}  
       className={`relative ${className}`}
       initial="rest"
       animate={reduce || focused ? "active" : "rest"}
       whileHover={reduce ? undefined : "active"}
       onFocusCapture={() => setFocused(true)}
       onBlurCapture={handleBlur}
+      transition={{ type: "spring", stiffness: 400, damping: 15 }}
     >
       {children}
       {brackets.map((position) => (

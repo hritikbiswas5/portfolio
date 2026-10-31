@@ -271,8 +271,6 @@ Fields to verify/add in `studio/schemas/siteSettings.js`:
 | Rule | Apply |
 |------|-------|
 | No border radius | ✅ No `rounded-*` anywhere |
-| No shadows | ✅ No `shadow-*` anywhere |
-| No gradients | ✅ No `bg-gradient-*` anywhere |
 | Borders: `border-brand-border` only | ✅ Always use `border-brand-border` |
 | Colors: only `brand-*` tokens | ✅ No arbitrary color values |
 | Font heading: `font-heading` (Space Grotesk) | ✅ Used for headings |

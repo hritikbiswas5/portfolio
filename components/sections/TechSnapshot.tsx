@@ -14,7 +14,7 @@ type Props={
 
 export default function TechSnapshot({tags,label,title}:Props){
  const reduce=useReducedMotion()
-  const marqueeTags=[...tags,...tags]
+  const marqueeTags=[...tags, ...tags, ...tags, ...tags, ...tags, ...tags]
   // ensure reduced motion is only true when user prefers it
   const shouldAnimate = !reduce && tags && tags.length > 0
 
@@ -31,7 +31,7 @@ export default function TechSnapshot({tags,label,title}:Props){
         ))}
       </div>
     ) : (
-      <div className="mt-8 marquee-mask overflow-hidden" tabIndex={0}>
+      <div className="mt-8 marquee-mask overflow-x-hidden overflow-y-visible py-2" tabIndex={0}>
         <div className={`tech-marquee flex w-max gap-3 will-change-transform ${shouldAnimate ? '' : 'paused'}`} aria-hidden={Boolean(reduce)}>
           {marqueeTags.map((tag,index)=>(
             <CornerBracketFrame key={`${tag}-${index}`}>

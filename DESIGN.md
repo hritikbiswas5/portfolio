@@ -167,9 +167,25 @@ Spacing: `py-24` desktop, `py-14` mobile. Card gaps: `gap-6`.
   for content-carrying elements (e.g. tech lists, logo strips). These must
   pause on hover/focus and be disabled under `prefers-reduced-motion`.
 
+Motion should feel mechanical rather than playful.
+
+Preferred:
+- slow
+- deliberate
+- engineering-inspired
+- subtle
+- system-like
+
+Avoid:
+- bouncing
+- elastic
+- floating
+- decorative animation
+- excessive parallax
+
 ---
 
-## Accessibility
+## Accessibility  
 
 - Focus ring: `outline: 1px solid #2D7EFF`, `outline-offset: 2px` on all interactive elements
 - `#F0F0F0` on `#080808` and `#0F0F0F` both pass WCAG AA
@@ -177,3 +193,23 @@ Spacing: `py-24` desktop, `py-14` mobile. Card gaps: `gap-6`.
 - All images have descriptive `alt` text
 - All buttons have visible labels or `aria-label`
 - `prefers-reduced-motion` respected on all animations
+
+## Implementation vs Visual Constraints
+
+The design rules describe the intended visual outcome, not the implementation technique.
+
+Implementation details are flexible provided the final appearance remains consistent with the design philosophy.
+
+Examples:
+
+- CSS gradients may be used to render subtle engineering grids or layered background textures.
+- Pseudo-elements may generate decorative textures or overlays.
+- CSS masks may create subtle engineering-inspired effects.
+- Multiple layered CSS backgrounds are encouraged when they improve performance or maintainability.
+- Prefer CSS-based rendering over additional DOM elements where practical.
+
+The implementation must remain:
+- Performant
+- Accessible
+- Maintainable
+- Consistent with the Neo-Brutalist Cyber-Industrial aesthetic
