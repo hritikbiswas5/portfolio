@@ -1,39 +1,66 @@
 # AGENTS.md
 
+Personal portfolio for Hritik Biswas.
+Stack: Next.js 16 App Router · TypeScript · Tailwind CSS v4 · Sanity v3 · next-intl v4 (EN + DE) · Framer Motion · Vercel.
+
+## Reference docs (read when relevant, not every task)
+
+- `DESIGN.md` — read before any UI work. Source of truth for tokens and visual rules.
+- `PRODUCT.md` — audience, brand personality, anti-references.
+- `docs/` — architecture, roadmap, and CMS schema. Read only when a task touches them.
+
+## Content ownership
+
+- Sanity owns all portfolio content (projects, experience, education, bio, SEO). Never hardcode it in JSX.
+- `messages/en.json` and `messages/de.json` own all UI strings. Every new string goes in both.
+- React owns presentation only. Components render props; they do not define content.
+- All GROQ lives in `lib/queries.js` as named exports. No inline queries elsewhere.
+- Pages fetch data. Components never fetch their own content.
+
+## Conventions
+
+- Server Components by default. Client Components only for interactivity, state, animation, or browser APIs.
+- `params` is a Promise. Always `await` it.
+- `setRequestLocale(locale)` is the first statement in every locale layout and page.
+- Middleware is `proxy.js`, not `middleware.js`. Do not replace it.
+- New files are TypeScript. Do not convert existing JS files unless the task says so.
+- Match the existing style, naming, and structure. Reuse before creating.
+
+## Implementation rules
+
+- The Build agent implements directly. Sub-agents are for review only.
+- Touch only the files the task needs. Report unrelated problems instead of fixing them.
+- Renames, moves, and deletions are allowed when the task requires them. List each one in the report.
+- Dependencies: prefer platform features and existing packages. A new dependency is allowed when it clearly beats the alternative. Name it and the reason in the report. Never bump existing versions.
+- No TODOs, placeholders, `console.log`, unused imports, or dead code.
+- Do not edit documentation files unless the task asks.
+
 ## Skills
-Before implementing, check installed skills for relevance to the current task
-(framework conventions, design audit, etc.) and load any that apply.
-Do not wait to be told which skill to use.
 
-## Responses
+Load by task. Do not load skills that don't match.
 
-- Keep responses concise and to the point unless asked otherwise.
+| Task | Load |
+|---|---|
+| Any UI, layout, or visual work | `impeccable`, `industrial-brutalist-ui` |
+| Routing, pages, layouts, metadata, data fetching | `nextjs` |
+| Sanity schemas, GROQ, Studio | `sanity-best-practices` |
+| Tailwind, shadcn components | `tailwind-v4-shadcn` |
+| Animation | `framer-motion-animator` |
+| Performance, bundle, rendering | `vercel-react-best-practices` |
 
-## Implementation
+## After every implementation
 
-- Never implement features yourself when possible — use sub-agents.
-- Identify changes that can be done in parallel and use sub-agents efficiently.
-- When using sub-agents, act as a coordinator only.
-- Touch only the files required by the task. Do not modify unrelated files.
-- Do not add dependencies without explicit instruction.
-- Do not rename, move, or delete files without explicit instruction.
-- Do not leave TODOs, placeholders, or `console.log` statements in code.
+1. Run lint and type check. Run `next build` once per batch of work, not per edit.
+2. Run the `reviewer` sub-agent after any code change.
+3. Run the `visual-reviewer` sub-agent only if rendered UI changed. It tests both `/en` and `/de`.
+4. Fix every Critical Issue and re-run the reviewer. If you disagree with a finding, report it as an open disagreement. Never dismiss it.
+5. A task is not done while the verdict is FAIL or a Critical Issue is open.
 
-## Content Rules
+## Report format
 
-- Sanity owns all portfolio content. Never hardcode it in JSX.
-- `messages/en.json` and `messages/de.json` own all UI strings.
-- All GROQ queries live in `lib/queries.js` only — no inline queries anywhere else.
+Keep it short:
 
-## After Every Implementation
-
-- Run lint, type check, and `next build`.
-- Run the 'reviewer' sub-agent to verify code correctness against OPENCODE_GUIDELINES.md.
-- Run the 'visual-reviewer' sub-agent (Playwright MCP) to verify rendered UI against DESIGN.md, testing both EN and DE routes.
-- Provide a short summary: what changed, what files were touched, any assumptions made.
-
-## UI Design
-
-- Always follow the design system when creating or modifying components or pages.
-- Design system: @DESIGN.md
-- Implementation standards: @OPENCODE_GUIDELINES.md
+- **Summary** — what changed, in 1–3 sentences.
+- **Files** — created, modified, renamed, deleted.
+- **Review** — reviewer and visual-reviewer verdicts, verbatim.
+- **Assumptions** — only if any.
