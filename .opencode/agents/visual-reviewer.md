@@ -1,7 +1,7 @@
 ---
 description: Visual QA. Verifies rendered UI against DESIGN.md using Playwright MCP, in both locales. Read-only; never implements fixes.
 mode: subagent
-model: campuski/qwen3.8-27b-chat
+model: campuski/qwen3.8-27b
 permission:
   edit: deny
   write: deny

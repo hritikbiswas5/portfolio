@@ -1,7 +1,7 @@
 ---
 description: Code reviewer. Reviews completed changes against AGENTS.md rules and framework conventions. Read-only; never implements fixes.
 mode: subagent
-model: campuski/qwen3.8-27b-chat
+model: campuski/qwen3.8-27b
 permission:
   edit: deny
   write: deny
@@ -10,6 +10,8 @@ permission:
     "git status*": allow
     "git diff*": allow
     "git log*": allow
+    "git show*": allow
+    "git diff *": allow
 ---
 
 # Reviewer
