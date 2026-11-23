@@ -45,11 +45,16 @@ next-env.d.ts
 .env.local
 
 # Impeccable runtime state
-.impeccable/live/
+.impeccable/
 
 # Codex
 .codex/
 
+# OpenCode / agents (local tooling, changes often)
+.opencode/
+.agents/
+
+# VS Code
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
