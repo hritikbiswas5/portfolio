@@ -55,6 +55,4 @@ next-env.d.ts
 .agents/
 
 # VS Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
+.vscode/
