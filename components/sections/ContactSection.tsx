@@ -15,10 +15,10 @@ export default function ContactSection({ heading, description, buttonLabel, emai
   return (
     <Section>
       <div className="text-center">
-        <h2 className="font-heading uppercase text-brand-text text-3xl md:text-4xl">
+        <h2 className="font-heading uppercase text-brand-text text-4xl md:text-5xl font-bold">
           {heading}
         </h2>
-        <p className="font-sans text-brand-muted text-base md:text-lg max-w-xl mx-auto mt-4">
+        <p className="font-sans text-brand-muted-readable text-base md:text-lg max-w-xl mx-auto mt-4">
           {description}
         </p>
         <div className="mt-8 flex items-center justify-center gap-4">

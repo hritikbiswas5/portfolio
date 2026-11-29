@@ -14,9 +14,9 @@ export default function Footer({ footerText, copyright, github, linkedin, github
   return (
     <footer className="border-t border-brand-border py-6">
       <div className="max-w-screen-xl mx-auto px-6 flex items-center justify-between">
-        <span className="font-mono text-brand-muted text-sm">{copyright}</span>
+        <span className="font-mono text-brand-muted-readable text-sm">{copyright}</span>
         {footerText && (
-          <span className="font-mono text-brand-muted text-xs">{footerText}</span>
+          <span className="font-mono text-brand-muted-readable text-xs">{footerText}</span>
         )}
         <div className="flex items-center gap-6">
           {github && (

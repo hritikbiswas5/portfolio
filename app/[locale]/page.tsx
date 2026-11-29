@@ -10,6 +10,41 @@ import AboutSection from '@/components/sections/AboutSection'
 import ContactSection from '@/components/sections/ContactSection'
 import client from '@/lib/sanity'
 import { homeQuery, siteSettingsQuery, featuredProjectsQuery } from '@/lib/queries'
+import { getPathname } from '@/i18n/navigation'
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  const [home, settings] = await Promise.all([
+    client.fetch(homeQuery),
+    client.fetch(siteSettingsQuery)
+  ])
+
+  const title = home?.seoTitle ?? settings?.siteTitle ?? settings?.fullName ?? ''
+  const description = home?.seoDescription ?? settings?.siteDescription
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: getPathname({ locale, href: '/' }),
+      languages: {
+        en: '/en',
+        de: '/de'
+      }
+    },
+    openGraph: {
+      title,
+      description,
+      images: (home?.seoImage ?? settings?.defaultOgImage)
+        ? [home?.seoImage ?? settings?.defaultOgImage]
+        : undefined
+    }
+  }
+}
 
 export default async function HomePage({
   params,

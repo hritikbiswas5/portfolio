@@ -1,4 +1,5 @@
 import '../globals.css'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
@@ -12,6 +13,22 @@ import client from '@/lib/sanity'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await client.fetch(siteSettingsQuery)
+
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+    title: settings?.siteTitle ?? settings?.fullName ?? '',
+    description: settings?.siteDescription ?? undefined,
+    alternates: {
+      languages: {
+        en: '/en',
+        de: '/de'
+      }
+    }
+  }
 }
 
 export default async function LocaleLayout({

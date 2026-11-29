@@ -7,7 +7,7 @@ export default function SectionHeader({ label, title, description, hideDivider }
       <SectionLabel label={label} />
       <h2 className="text-4xl md:text-5xl font-bold">{title}</h2>
       {!hideDivider && <Divider />}
-      {description && <p className="text-brand-muted text-base md:text-lg">{description}</p>}
+      {description && <p className="text-brand-muted-readable text-base md:text-lg">{description}</p>}
     </div>
   )
 }

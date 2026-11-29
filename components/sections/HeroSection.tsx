@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion"
 import Section from "@/components/layout/Section"
 import { buttonVariants } from "@/components/ui/Button"
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { useEffect, useMemo, useState } from 'react'
 
 type Props={
@@ -83,7 +83,7 @@ export default function HeroSection({title,subtitle,description,cta,metadata}:Pr
  return(
    <Section bordered={false} className="min-h-screen flex items-center">
     <div className="grid grid-cols-1 md:grid-cols-[1fr_460px] gap-x-12 md:gap-x-16 gap-y-12 md:items-center w-full min-w-0">
-     <h1 className="text-[clamp(3.5rem,8vw,10rem)] font-black leading-[0.9] tracking-[-0.04em] min-w-0 wrap-break-word">
+     <h1 className="text-[clamp(4rem,9vw,12rem)] font-bold leading-[0.9] tracking-[-0.04em] min-w-0 wrap-break-word">
       {title}
      </h1>
      <div className="grid h-fit w-full border border-brand-border bg-brand-surface card-treatment">

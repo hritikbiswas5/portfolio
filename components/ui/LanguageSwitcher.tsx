@@ -32,7 +32,7 @@ export default function LanguageSwitcher({ locale }: { locale: Locale }) {
             className={`relative w-8 pb-1 text-center transition-colors duration-200 ${
               locale === loc
                 ? 'text-brand-accent'
-                : 'text-brand-muted hover:text-brand-text'
+                : 'text-brand-muted-readable hover:text-brand-text'
             }`}
           >
             {loc.toUpperCase()}

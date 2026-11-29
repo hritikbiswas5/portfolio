@@ -4,7 +4,7 @@ const withNextIntl = createNextIntlPlugin('./i18n/request.js')
 
 const nextConfig = {
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
 }
 

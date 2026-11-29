@@ -42,7 +42,7 @@ Use the `brand-*` utilities in components. Never hardcode hex values. The raw
 
 ## Typography
 
-- Display headings: Space Grotesk, uppercase, tight tracking. Hero: `clamp(4rem, 9vw, 12rem)`, weight 900. Section titles: `2rem`, weight 700.
+- Display headings: Space Grotesk, uppercase, tight tracking. Hero: `clamp(4rem, 9vw, 12rem)`, weight 700 (Space Grotesk's maximum — never request or render 900). Section titles: `3rem`, weight 700.
 - Body: Inter, sentence case, `leading-relaxed`.
 - Mono: JetBrains Mono, uppercase, wide tracking. Only for section labels, tags, nav links, metadata strips, and code.
 - Never mix display and body fonts in one element.
@@ -91,16 +91,16 @@ Hover: translate `y: -2px` only. No shadow change.
 `py-1 px-2`.
 
 ### Section labels
-`[ PROJECTS ]` format. JetBrains Mono, uppercase, muted, no background, no border.
+`[ PROJECTS ]` format. JetBrains Mono, uppercase, `brand-muted-readable`, no background, no border.
 Appears above every section title.
 
 ### Metadata strip
-`[ STATUS: AVAILABLE ] · [ LOC: DORTMUND, DE ]`. JetBrains Mono, uppercase, muted,
+`[ STATUS: AVAILABLE ] · [ LOC: DORTMUND, DE ]`. JetBrains Mono, uppercase, `brand-muted-readable`,
 `1px` border top and bottom, separator ` · `. Used in the hero.
 
 ### Navigation
 Transparent at the top, `bg-brand-bg` with a `1px` bottom border after scroll
-(instant transition). Links in JetBrains Mono, uppercase, muted. Active link in accent.
+(instant transition). Links in JetBrains Mono, uppercase, `brand-muted-readable` at rest. Active link in accent.
 
 ### Footer
 Two columns. Left: name and copyright in mono, muted. Right: nav links in mono
@@ -137,6 +137,7 @@ Spacing: `py-24` desktop, `py-14` mobile. Card gap: `gap-6`.
 - Focus ring: `1px solid` accent, `outline-offset: 2px`, on every interactive element.
 - `brand-text` on `brand-bg` and `brand-surface` passes WCAG AA.
 - `brand-muted` is decorative only. Never use it as the sole carrier of meaning. Use
-  `brand-muted-readable` for text that matters.
+  `brand-muted-readable` for text that matters — including navigation links, section labels,
+  and meaningful secondary text.
 - All images have descriptive `alt`. All buttons have a visible label or `aria-label`.
 - `prefers-reduced-motion` is respected everywhere.

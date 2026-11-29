@@ -88,11 +88,11 @@ export default function FocusGrid({data,label,title,fallback,cardLabels}:Props){
    <Section>
     <SectionHeader label={label} title={title} />
     {sections.length > 0 ? (
-      <Grid columns={3} className="gap-8 mt-8">
+      <Grid columns={3} className="mt-8">
         {renderedSections}
       </Grid>
    ) : (
-    <p className="text-sm text-brand-muted mt-8">{fallback}</p>
+    <p className="text-sm text-brand-muted-readable mt-8">{fallback}</p>
    )}
   </Section>
  )

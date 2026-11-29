@@ -23,7 +23,7 @@ export default function Navbar({ locale, links }: { locale: Locale; links: { lab
                 key={link.href}
                 href={link.href}
                 className={`group font-mono text-sm font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent 
-                  ${active ? 'text-brand-accent' : 'text-brand-muted hover:text-brand-text'}`}
+                  ${active ? 'text-brand-accent' : 'text-brand-muted-readable hover:text-brand-text'}`}
                 whileHover={reduce ? undefined : { y: -2 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 22 }}
               >

@@ -24,7 +24,7 @@ export default function ProjectGrid({projects,label,title,linkLabel,statusLabel}
  return(
    <Section>
    <SectionHeader label={label} title={title} />
-   <Grid columns={3} className="gap-8 mt-8">
+   <Grid columns={3} className="mt-8">
     {projects.map(p=>(
       <ProjectCard key={p.href} {...p} linkLabel={linkLabel} statusLabel={statusLabel}/>
     ))}
