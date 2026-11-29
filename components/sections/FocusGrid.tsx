@@ -85,7 +85,7 @@ export default function FocusGrid({data,label,title,fallback,cardLabels}:Props){
   const renderedSections = sections.filter(s => s.content).map(s => <FocusCard key={s.title} title={s.title} content={s.content!} />)
 
  return(
-   <Section spacing="secondary">
+   <Section>
     <SectionHeader label={label} title={title} />
     {sections.length > 0 ? (
       <Grid columns={3} className="gap-8 mt-8">

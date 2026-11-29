@@ -13,7 +13,7 @@ type ContactSectionProps = {
 
 export default function ContactSection({ heading, description, buttonLabel, email, resume, resumeLabel }: ContactSectionProps) {
   return (
-    <Section spacing="secondary">
+    <Section>
       <div className="text-center">
         <h2 className="font-heading uppercase text-brand-text text-3xl md:text-4xl">
           {heading}

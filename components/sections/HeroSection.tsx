@@ -81,7 +81,7 @@ export default function HeroSection({title,subtitle,description,cta,metadata}:Pr
  },[metadataText,reduce,typedMetadata.length])
 
  return(
-   <Section spacing="default" className="min-h-screen flex items-center">
+   <Section bordered={false} className="min-h-screen flex items-center">
     <div className="grid grid-cols-1 md:grid-cols-[1fr_460px] gap-x-12 md:gap-x-16 gap-y-12 md:items-center w-full min-w-0">
      <h1 className="text-[clamp(3.5rem,8vw,10rem)] font-black leading-[0.9] tracking-[-0.04em] min-w-0 wrap-break-word">
       {title}

@@ -22,7 +22,7 @@ type Props={
 
 export default function ProjectGrid({projects,label,title,linkLabel,statusLabel}:Props){
  return(
-   <Section spacing="primary">
+   <Section>
    <SectionHeader label={label} title={title} />
    <Grid columns={3} className="gap-8 mt-8">
     {projects.map(p=>(

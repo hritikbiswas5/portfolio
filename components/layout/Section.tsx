@@ -4,18 +4,12 @@ type SectionProps = {
   id?: string
   children: ReactNode
   className?: string
-  spacing?: 'default' | 'primary' | 'secondary'
+  bordered?: boolean
 }
 
-const spacingClasses = {
-  default: 'py-14 md:py-24',
-  primary: 'py-20 md:py-24',
-  secondary: 'py-14 md:py-20'
-}
-
-export default function Section({ id, children, className = '', spacing = 'default' }: SectionProps) {
+export default function Section({ id, children, className = '', bordered = true }: SectionProps) {
   return (
-    <section id={id} className={`border-t border-b border-brand-border ${spacingClasses[spacing]} ${className}`}>
+    <section id={id} className={`${bordered ? 'border-t border-brand-border ' : ''}py-14 md:py-24 ${className}`}>
       <div className="max-w-360 mx-auto px-6">
         {children}
       </div>

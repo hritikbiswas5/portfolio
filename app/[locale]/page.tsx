@@ -11,14 +11,6 @@ import ContactSection from '@/components/sections/ContactSection'
 import client from '@/lib/sanity'
 import { homeQuery, siteSettingsQuery, featuredProjectsQuery } from '@/lib/queries'
 
-function SectionIndex({ children }) {
-  return (
-    <div aria-hidden="true" className="mx-auto max-w-360 px-6 py-8 font-mono text-[clamp(4rem,12vw,10rem)] leading-none text-brand-muted">
-      {children}
-    </div>
-  )
-}
-
 export default async function HomePage({
   params,
 }: {
@@ -75,7 +67,6 @@ export default async function HomePage({
   return (
     <>
       <HeroSection {...heroData} />
-      <SectionIndex>{t('sectionIndexes.focus')}</SectionIndex>
       <FocusGrid
         data={focusData}
         label={t('focus.label')}
@@ -94,7 +85,6 @@ export default async function HomePage({
         label={t('about.label')}
         locale={locale}
       />
-      <SectionIndex>{t('sectionIndexes.tech')}</SectionIndex>
       <TechSnapshot
         tags={techTags}
         label={t('tech.label')}

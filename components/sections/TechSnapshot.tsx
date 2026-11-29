@@ -20,7 +20,7 @@ export default function TechSnapshot({tags,label,title}:Props){
 
 
  return(
-  <Section spacing="secondary">
+  <Section>
    <SectionHeader label={label} title={title} />
     {reduce ? (
       <div className="flex flex-wrap gap-3 mt-8">

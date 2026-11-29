@@ -7,7 +7,6 @@ import { routing } from '../../i18n/routing'
 import { spaceGrotesk, inter, jetbrainsMono } from '../../lib/fonts'
 import Navbar from '../../components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
-import GlobalBackground from '@/components/layout/GlobalBackground'
 import { siteSettingsQuery } from '@/lib/queries'
 import client from '@/lib/sanity'
 
@@ -40,35 +39,32 @@ export default async function LocaleLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>
-        <GlobalBackground />
-        <div className="relative z-10 min-h-screen">
-          <NextIntlClientProvider messages={messages}>
-            <Navbar
-              locale={locale}
-              links={[
-                {
-                  label: t('projects'),
-                  href: `/${locale}/projects`,
-                },
-                {
-                  label: t('about'),
-                  href: `/${locale}/about`,
-                },
-              ]}
-            />
-            <main>
-              {children}
-            </main>
-            <Footer
-              footerText={settings?.footerText}
-              copyright={settings?.copyright}
-              github={settings?.github}
-              linkedin={settings?.linkedin}
-              githubAriaLabel={footerT('githubAriaLabel')}
-              linkedinAriaLabel={footerT('linkedinAriaLabel')}
-            />
-          </NextIntlClientProvider>
-        </div>
+        <NextIntlClientProvider messages={messages}>
+          <Navbar
+            locale={locale}
+            links={[
+              {
+                label: t('projects'),
+                href: `/${locale}/projects`,
+              },
+              {
+                label: t('about'),
+                href: `/${locale}/about`,
+              },
+            ]}
+          />
+          <main>
+            {children}
+          </main>
+          <Footer
+            footerText={settings?.footerText}
+            copyright={settings?.copyright}
+            github={settings?.github}
+            linkedin={settings?.linkedin}
+            githubAriaLabel={footerT('githubAriaLabel')}
+            linkedinAriaLabel={footerT('linkedinAriaLabel')}
+          />
+        </NextIntlClientProvider>
       </body>
     </html>
   )

@@ -22,10 +22,6 @@
       "locationLabel": "LOC",
       "revision": "REV 1.0"
     },
-    "sectionIndexes": {
-      "focus": "01",
-      "tech": "02"
-    },
     "tech": {
       "label": "TECH",
       "title": "Technology Snapshot"

@@ -15,7 +15,7 @@ export default function AboutSection({ title, preview, buttonLabel, label, local
   if (!title) return null
 
   return (
-    <Section spacing="secondary">
+    <Section>
       <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-12">
         <div>
           <SectionHeader label={label} title={title} hideDivider />
