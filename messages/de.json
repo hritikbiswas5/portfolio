@@ -24,7 +24,8 @@
     },
     "tech": {
       "label": "TECH",
-      "title": "Technologie-Überblick"
+      "title": "Technologie-Überblick",
+      "ariaLabel": "Technologie-Liste, pausiert beim Überfahren oder bei Fokus"
     },
     "about": {
       "label": "ÜBER MICH"

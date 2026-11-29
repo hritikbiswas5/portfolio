@@ -2,6 +2,7 @@ import Link from "next/link"
 import { buttonVariants } from "@/components/ui/Button"
 import Section from "../layout/Section"
 import SectionHeader from "@/components/ui/SectionHeader"
+import MotionReveal from "@/components/shared/MotionReveal"
 
 type AboutSectionProps = {
   title?: string
@@ -16,6 +17,7 @@ export default function AboutSection({ title, preview, buttonLabel, label, local
 
   return (
     <Section>
+      <MotionReveal>
       <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-12">
         <div>
           <SectionHeader label={label} title={title} hideDivider />
@@ -31,6 +33,7 @@ export default function AboutSection({ title, preview, buttonLabel, label, local
           )}
         </div>
       </div>
+      </MotionReveal>
     </Section>
   )
 }

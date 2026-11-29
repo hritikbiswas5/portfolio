@@ -30,15 +30,15 @@ export default function CornerBracketFrame({ children, className = "" }: CornerB
       layout
       variants={{
       rest: { y: 0 },
-      active: { y: -4 }
-      }}  
+      active: { y: -2 }
+      }}
       className={`relative ${className}`}
       initial="rest"
-      animate={reduce || focused ? "active" : "rest"}
+      animate={focused ? "active" : "rest"}
       whileHover={reduce ? undefined : "active"}
       onFocusCapture={() => setFocused(true)}
       onBlurCapture={handleBlur}
-      transition={{ type: "spring", stiffness: 400, damping: 15 }}
+      transition={{ duration: reduce ? 0 : 0.2, ease: "easeOut" }}
     >
       {children}
       {brackets.map((position) => (

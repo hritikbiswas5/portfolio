@@ -1,10 +1,13 @@
 'use client'
 
+import { useSyncExternalStore } from 'react'
 import { useReducedMotion } from "framer-motion"
+import { useTranslations } from 'next-intl'
 import Section from "@/components/layout/Section"
 import SectionHeader from "@/components/ui/SectionHeader"
 import TechnologyTag from "@/components/ui/TechnologyTag"
 import CornerBracketFrame from "@/components/ui/CornerBracketFrame"
+import MotionReveal from "@/components/shared/MotionReveal"
 
 type Props={
  tags:string[]
@@ -14,33 +17,45 @@ type Props={
 
 export default function TechSnapshot({tags,label,title}:Props){
  const reduce=useReducedMotion()
-  const marqueeTags=[...tags, ...tags, ...tags, ...tags, ...tags, ...tags]
-  // ensure reduced motion is only true when user prefers it
-  const shouldAnimate = !reduce && tags && tags.length > 0
-
+ const mounted=useSyncExternalStore(()=>()=>{},()=>true,()=>false)
+ const t=useTranslations('homepage')
+ const marqueeTags=[...tags, ...tags, ...tags, ...tags, ...tags, ...tags]
+ const showMarquee=mounted && !reduce && tags.length>0
 
  return(
   <Section>
+   <ul className="sr-only">
+    {tags.map(tag=>(
+     <li key={tag}>{tag}</li>
+    ))}
+   </ul>
+   <MotionReveal>
    <SectionHeader label={label} title={title} />
-    {reduce ? (
-      <div className="flex flex-wrap gap-3 mt-8">
-        {tags.map(tag=>(
-          <CornerBracketFrame key={tag}>
-            <TechnologyTag label={tag}/>
-          </CornerBracketFrame>
-        ))}
+   {showMarquee ? (
+     <div
+      className="mt-8 marquee-mask overflow-x-hidden overflow-y-visible py-2"
+      tabIndex={0}
+      role="group"
+      aria-label={t('tech.ariaLabel')}
+     >
+      <div className="tech-marquee flex w-max gap-3" aria-hidden="true">
+       {marqueeTags.map((tag,index)=>(
+        <CornerBracketFrame key={`${tag}-${index}`}>
+         <TechnologyTag label={tag}/>
+        </CornerBracketFrame>
+       ))}
       </div>
-    ) : (
-      <div className="mt-8 marquee-mask overflow-x-hidden overflow-y-visible py-2" tabIndex={0}>
-        <div className={`tech-marquee flex w-max gap-3 will-change-transform ${shouldAnimate ? '' : 'paused'}`} aria-hidden={Boolean(reduce)}>
-          {marqueeTags.map((tag,index)=>(
-            <CornerBracketFrame key={`${tag}-${index}`}>
-              <TechnologyTag label={tag}/>
-            </CornerBracketFrame>
-          ))}
-        </div>
-      </div>
-    )}
+     </div>
+   ) : (
+     <div className="flex flex-wrap gap-3 mt-8">
+      {tags.map(tag=>(
+        <CornerBracketFrame key={tag}>
+          <TechnologyTag label={tag}/>
+        </CornerBracketFrame>
+      ))}
+     </div>
+   )}
+   </MotionReveal>
   </Section>
  )
 }

@@ -5,6 +5,7 @@ import SectionHeader from "@/components/ui/SectionHeader"
 import Grid from "@/components/layout/Grid"
 
 import CornerBracketFrame from "@/components/ui/CornerBracketFrame"
+import MotionReveal from "@/components/shared/MotionReveal"
 import { useState, useRef, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -86,6 +87,7 @@ export default function FocusGrid({data,label,title,fallback,cardLabels}:Props){
 
  return(
    <Section>
+   <MotionReveal>
     <SectionHeader label={label} title={title} />
     {sections.length > 0 ? (
       <Grid columns={3} className="mt-8">
@@ -94,6 +96,7 @@ export default function FocusGrid({data,label,title,fallback,cardLabels}:Props){
    ) : (
     <p className="text-sm text-brand-muted-readable mt-8">{fallback}</p>
    )}
+   </MotionReveal>
   </Section>
  )
 }

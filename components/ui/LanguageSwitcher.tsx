@@ -43,7 +43,7 @@ export default function LanguageSwitcher({ locale }: { locale: Locale }) {
                 transition={
                   shouldReduceMotion
                     ? { duration: 0 }
-                    : { type: 'spring', stiffness: 500, damping: 35 }
+                    : { duration: 0.15, ease: 'easeOut' }
                 }
               />
             )}

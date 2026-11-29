@@ -24,7 +24,8 @@
     },
     "tech": {
       "label": "TECH",
-      "title": "Technology Snapshot"
+      "title": "Technology Snapshot",
+      "ariaLabel": "Technology list, pauses on hover or focus"
     },
     "about": {
       "label": "ABOUT"
