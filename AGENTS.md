@@ -48,6 +48,18 @@ Load by task. Do not load skills that don't match.
 | Animation | `framer-motion-animator` |
 | Performance, bundle, rendering | `vercel-react-best-practices` |
 
+## Documentation Lookup
+
+- For Next.js 16, Tailwind v4, next-intl v4, Sanity v3, or Framer Motion APIs, check current docs with Context7 before implementing: call `context7.resolve-library-id`, then `context7.query-docs` with the returned library ID.
+- Docs are reference only. Never add dependencies or change architecture based on them without explicit instruction.
+
+## Sanity MCP
+
+- Use the Sanity MCP to inspect the live schema and content when working on GROQ queries or content rendering.
+- Read-only by default. Never create, patch, publish, or delete documents or change schemas through the MCP unless the task explicitly says so.
+- Sanity content is owned by the maintainer: report content problems instead of fixing them.
+- All GROQ queries used by the app still live only in `lib/queries.js`. Queries run through the MCP are for inspection only.
+
 ## After every implementation
 
 1. Run lint and type check. Run `next build` once per batch of work, not per edit.
