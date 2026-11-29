@@ -56,3 +56,6 @@ next-env.d.ts
 
 # VS Code
 .vscode/
+
+#eview folder
+/review/
