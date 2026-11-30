@@ -123,6 +123,8 @@ Section pattern:
 
 Spacing: `py-24` desktop, `py-14` mobile. Card gap: `gap-6`.
 
+The Contact section centers its label, title and divider as the closing call to action; this is the only centered section.
+
 ## Motion
 
 - Section entry: `whileInView`, opacity 0→1, y 20→0, `0.4s` easeOut, once.

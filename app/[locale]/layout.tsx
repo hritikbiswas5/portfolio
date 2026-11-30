@@ -8,15 +8,14 @@ import { routing } from '../../i18n/routing'
 import { spaceGrotesk, inter, jetbrainsMono } from '../../lib/fonts'
 import Navbar from '../../components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
-import { siteSettingsQuery } from '@/lib/queries'
-import client from '@/lib/sanity'
+import { getSiteSettings } from '@/lib/sanity'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await client.fetch(siteSettingsQuery)
+  const settings = await getSiteSettings()
 
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
@@ -62,7 +61,7 @@ export default async function LocaleLayout({
   const messages = await getMessages()
   const t = await getTranslations('navigation')
   const footerT = await getTranslations('footer')
-  const settings = await client.fetch(siteSettingsQuery)
+  const settings = await getSiteSettings()
 
   const navLinks = [
     {

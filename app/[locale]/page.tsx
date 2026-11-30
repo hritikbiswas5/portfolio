@@ -8,8 +8,8 @@ import TechSnapshot from '@/components/sections/TechSnapshot'
 import ProjectGrid from '@/components/sections/ProjectGrid'
 import AboutSection from '@/components/sections/AboutSection'
 import ContactSection from '@/components/sections/ContactSection'
-import client from '@/lib/sanity'
-import { homeQuery, siteSettingsQuery, featuredProjectsQuery } from '@/lib/queries'
+import client, { getSiteSettings } from '@/lib/sanity'
+import { homeQuery, featuredProjectsQuery } from '@/lib/queries'
 import { getPathname } from '@/i18n/navigation'
 
 export async function generateMetadata({
@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { locale } = await params
   const [home, settings] = await Promise.all([
     client.fetch(homeQuery),
-    client.fetch(siteSettingsQuery)
+    getSiteSettings()
   ])
 
   const title = home?.seoTitle ?? settings?.siteTitle ?? settings?.fullName ?? ''
@@ -60,7 +60,7 @@ export default async function HomePage({
 
   const [home, settings, featuredProjects, t] = await Promise.all([
     client.fetch(homeQuery),
-    client.fetch(siteSettingsQuery),
+    getSiteSettings(),
     client.fetch(featuredProjectsQuery),
     getTranslations('homepage')
   ])

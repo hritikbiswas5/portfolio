@@ -1,14 +1,7 @@
 {
   "navigation": {
     "projects": "Projekte",
-    "about": "Über mich",
-    "blog": "Blog"
-  },
-  "hero": {
-    "greeting": "Hallo, ich bin",
-    "title": "Hritik Biswas",
-    "subtitle": "Student für Automation und Robotik, der intelligente Systeme, Software und Roboter entwickelt.",
-    "cta": "Projekte ansehen"
+    "about": "Über mich"
   },
   "homepage": {
     "projects": {
