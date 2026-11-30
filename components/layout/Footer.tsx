@@ -1,7 +1,6 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa"
 
 type FooterProps = {
-  name?: string
   footerText?: string
   copyright?: string
   github?: string
@@ -10,20 +9,15 @@ type FooterProps = {
   linkedinAriaLabel: string
 }
 
-export default function Footer({ name, footerText, copyright, github, linkedin, githubAriaLabel, linkedinAriaLabel }: FooterProps) {
+export default function Footer({ footerText, copyright, github, linkedin, githubAriaLabel, linkedinAriaLabel }: FooterProps) {
   return (
     <footer className="border-t border-brand-border py-8 md:py-10">
-      <div className="max-w-360 mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6 md:items-center">
-        <div className="flex flex-col gap-2">
-          <span className="font-mono text-sm uppercase text-brand-muted-readable">
-            {name}
-          </span>
-          <span className="font-mono text-sm text-brand-muted-readable">{copyright}</span>
-          {footerText && (
-            <span className="font-mono text-xs text-brand-muted-readable">{footerText}</span>
-          )}
-        </div>
-        <div className="flex items-center gap-6 md:justify-end">
+      <div className="max-w-360 mx-auto px-6 flex flex-col gap-3 md:grid md:grid-cols-3 md:items-center md:gap-6">
+        <span className="font-mono text-sm text-brand-muted-readable md:col-start-1 md:row-start-1">{copyright}</span>
+        {footerText && (
+          <span className="font-mono text-xs text-brand-muted-readable md:col-start-2 md:row-start-1 md:text-center">{footerText}</span>
+        )}
+        <div className="flex items-center gap-6 md:col-start-3 md:row-start-1 md:justify-end">
           {github && (
             <a href={github} target="_blank" rel="noopener noreferrer" aria-label={githubAriaLabel}
               className="text-brand-muted hover:text-brand-text transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent">

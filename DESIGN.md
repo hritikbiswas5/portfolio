@@ -103,10 +103,11 @@ Transparent at the top, `bg-brand-bg` with a `1px` bottom border after scroll
 (instant transition). Links in JetBrains Mono, uppercase, `brand-muted-readable` at rest. Active link in accent.
 
 ### Footer
-Two columns. Left: name and copyright in mono, muted. Right: social links
-(GitHub, LinkedIn), right-aligned on desktop, stacked below the left content on
-mobile. `1px` top border only. The footer carries no nav links until the
-Projects and About pages exist; nav links return to the footer once they do.
+Three zones. Left: copyright in mono, muted. Centre: footerText in mono, muted,
+centred. Right: social links (GitHub, LinkedIn), right-aligned. Stacked in a
+single column on mobile. `1px` top border only. The footer carries no nav links
+until the Projects and About pages exist; nav links return to the footer once
+they do.
 
 ## Layout
 

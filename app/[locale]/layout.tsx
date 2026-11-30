@@ -90,7 +90,6 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer
-            name={settings?.fullName}
             footerText={settings?.footerText}
             copyright={settings?.copyright}
             github={settings?.github}
