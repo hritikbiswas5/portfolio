@@ -34,7 +34,7 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
     <CornerBracketFrame className="h-full">
       <article className="grid h-full border border-brand-border bg-brand-surface card-treatment">
         {image && (
-        <div className="relative w-full aspect-[4/3]">
+        <div className="relative w-full aspect-4/3">
             <Image src={image} alt={title} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
         </div>
         )}
