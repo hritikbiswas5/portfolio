@@ -124,11 +124,6 @@ code, .mono {
   to { transform: translateX(-16.666%); }
 }
 
-@keyframes terminal-cursor-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
 .tech-marquee {
   animation: tech-marquee 40s linear infinite;
 }
@@ -138,13 +133,8 @@ code, .mono {
   animation-play-state: paused;
 }
 
-.terminal-cursor {
-  animation: terminal-cursor-blink 1s step-end infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .tech-marquee { animation: none !important }
-  .terminal-cursor { animation: none !important }
 }
 
 .marquee-mask {

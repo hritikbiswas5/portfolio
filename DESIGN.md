@@ -31,7 +31,7 @@ Use the `brand-*` utilities in components. Never hardcode hex values. The raw
 | `--color-brand-muted-readable` | `text-brand-muted-readable` | `#808080` | Muted text that carries meaning |
 | `--color-brand-accent` | `text-brand-accent` | `#2D7EFF` | CTAs, active states, links, focus ring |
 | `--color-brand-accent-dim` | `text-brand-accent-dim` | `#1A4799` | Accent hover |
-| `--color-brand-terminal` | `text-brand-terminal` | `#1bff80` | Status indicators and cursor blink only |
+| `--color-brand-terminal` | `text-brand-terminal` | `#1bff80` | Static status indicators only |
 | `--color-brand-danger` | `text-brand-danger` | `#FF3B00` | Easter eggs only |
 
 | Token | Class | Font | Use |

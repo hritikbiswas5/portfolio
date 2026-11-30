@@ -41,7 +41,6 @@ export default function HeroSection({title,subtitle,description,cta,metadata}:Pr
       <div className="w-full border-t border-b border-brand-border py-3 px-4">
         <p data-hero-metadata="true" className="font-mono text-sm md:text-base uppercase tracking-widest text-brand-muted-readable">
          {metadataText}
-          <span aria-hidden="true" className="terminal-cursor inline-block h-[1em] w-[0.2em] align-text-bottom bg-brand-terminal ml-[0.25em]" />
         </p>
       </div>
     </div>
