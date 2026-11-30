@@ -67,8 +67,7 @@ Load by task. Do not load skills that don't match.
 3. Run the `visual-reviewer` sub-agent only if rendered UI changed. It tests both `/en` and `/de`.
 4. Fix every Critical Issue and re-run the reviewer. If you disagree with a finding, report it as an open disagreement. Never dismiss it.
 5. A task is not done while the verdict is FAIL or a Critical Issue is open.
-6. After the `visual-reviewer` finishes, delete everything inside `review/` but keep the folder. Never commit its contents.
-
+6. After the `visual-reviewer` finishes, delete everything inside `review/` but keep the folder.
 ## Report format
 
 Keep it short:

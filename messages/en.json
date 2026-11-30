@@ -15,7 +15,9 @@
       "label": "PROJECTS",
       "title": "Selected Work",
       "linkLabel": "View Project",
-      "statusLabel": "STATUS"
+      "statusLabel": "STATUS",
+      "yearLabel": "YEAR",
+      "categoryLabel": "CATEGORY"
     },
     "metadata": {
       "statusLabel": "STATUS",

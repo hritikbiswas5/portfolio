@@ -96,7 +96,9 @@ export default async function HomePage({
     image: p.coverImage,
     tags: p.technologies,
     status: p.status,
-    href: `/${locale}/projects/${p.slug}`
+    href: `/${locale}/projects/${p.slug}`,
+    year: p.year,
+    category: p.category
   }))
 
   return (
@@ -131,6 +133,8 @@ export default async function HomePage({
         title={t('projects.title')}
         linkLabel={t('projects.linkLabel')}
         statusLabel={t('projects.statusLabel')}
+        yearLabel={t('projects.yearLabel')}
+        categoryLabel={t('projects.categoryLabel')}
       />
       <ContactSection
         heading={home?.contactHeading}

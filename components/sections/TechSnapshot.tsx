@@ -41,7 +41,7 @@ export default function TechSnapshot({tags,label,title}:Props){
       <div className="tech-marquee flex w-max gap-3" aria-hidden="true">
        {marqueeTags.map((tag,index)=>(
         <CornerBracketFrame key={`${tag}-${index}`}>
-         <TechnologyTag label={tag}/>
+         <TechnologyTag label={tag} className="px-6 py-3 text-base"/>
         </CornerBracketFrame>
        ))}
       </div>

@@ -5,33 +5,37 @@ import ProjectCard from "@/components/ui/ProjectCard"
 import MotionReveal from "@/components/shared/MotionReveal"
 
 type Project={
- title:string
- description:string
- image:string
- tags:string[]
- status:string
- href:string
+  title:string
+  description:string
+  image?:string
+  tags:string[]
+  status:string
+  href:string
+  year?:number
+  category?:string
 }
 
 type Props={
- projects:Project[]
- label:string
- title:string
- linkLabel:string
- statusLabel:string
+  projects:Project[]
+  label:string
+  title:string
+  linkLabel:string
+  statusLabel:string
+  yearLabel:string
+  categoryLabel:string
 }
 
-export default function ProjectGrid({projects,label,title,linkLabel,statusLabel}:Props){
+export default function ProjectGrid({projects,label,title,linkLabel,statusLabel,yearLabel,categoryLabel}:Props){
  return(
-   <Section>
-   <MotionReveal>
-   <SectionHeader label={label} title={title} />
-   <Grid columns={3} className="mt-8">
-    {projects.map(p=>(
-      <ProjectCard key={p.href} {...p} linkLabel={linkLabel} statusLabel={statusLabel}/>
-    ))}
-   </Grid>
-   </MotionReveal>
-  </Section>
- )
+    <Section>
+    <MotionReveal>
+    <SectionHeader label={label} title={title} />
+    <Grid columns={3} className="mt-8">
+     {projects.map(p=>(
+       <ProjectCard key={p.href} {...p} linkLabel={linkLabel} statusLabel={statusLabel} yearLabel={yearLabel} categoryLabel={categoryLabel}/>
+     ))}
+    </Grid>
+    </MotionReveal>
+   </Section>
+  )
 }
