@@ -53,9 +53,9 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
             </p>
           </div>
         )}
-        <div className="flex items-center justify-between text-xs">
-          <span>[ {statusLabel}: {status} ]</span>
-         <LinkArrow href={href}>{linkLabel}</LinkArrow>
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
+          <span className="min-w-0">[ {statusLabel}: {status} ]</span>
+          <LinkArrow className="shrink-0" href={href}>{linkLabel}</LinkArrow>
         </div>
        </div>
       </article>

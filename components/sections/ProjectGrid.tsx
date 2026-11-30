@@ -26,11 +26,12 @@ type Props={
 }
 
 export default function ProjectGrid({projects,label,title,linkLabel,statusLabel,yearLabel,categoryLabel}:Props){
- return(
+  const columns = projects.length >= 3 ? 3 : 2
+  return(
     <Section>
     <MotionReveal>
     <SectionHeader label={label} title={title} />
-    <Grid columns={3} className="mt-8">
+    <Grid columns={columns} className="mt-8">
      {projects.map(p=>(
        <ProjectCard key={p.href} {...p} linkLabel={linkLabel} statusLabel={statusLabel} yearLabel={yearLabel} categoryLabel={categoryLabel}/>
      ))}

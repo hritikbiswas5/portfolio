@@ -137,6 +137,7 @@ export default async function HomePage({
         categoryLabel={t('projects.categoryLabel')}
       />
       <ContactSection
+        label={t('contact.label')}
         heading={home?.contactHeading}
         description={home?.contactDescription}
         buttonLabel={home?.contactButtonLabel}

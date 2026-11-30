@@ -1,5 +1,6 @@
 import { Mail, Download } from "lucide-react"
 import Section from "@/components/layout/Section"
+import SectionHeader from "@/components/ui/SectionHeader"
 import { buttonVariants } from "@/components/ui/Button"
 import MotionReveal from "@/components/shared/MotionReveal"
 
@@ -10,16 +11,15 @@ type ContactSectionProps = {
   email?: string
   resume?: string
   resumeLabel: string
+  label: string
 }
 
-export default function ContactSection({ heading, description, buttonLabel, email, resume, resumeLabel }: ContactSectionProps) {
+export default function ContactSection({ heading, description, buttonLabel, email, resume, resumeLabel, label }: ContactSectionProps) {
   return (
     <Section>
       <MotionReveal>
       <div className="text-center">
-        <h2 className="font-heading uppercase text-brand-text text-4xl md:text-5xl font-bold">
-          {heading}
-        </h2>
+        <SectionHeader label={label} title={heading ?? ''} />
         <p className="font-sans text-brand-muted-readable text-base md:text-lg max-w-xl mx-auto mt-4">
           {description}
         </p>

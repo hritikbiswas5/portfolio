@@ -18,12 +18,12 @@ export default function AboutSection({ title, preview, buttonLabel, label, local
   return (
     <Section>
       <MotionReveal>
-      <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-12">
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-12">
         <div>
           <SectionHeader label={label} title={title} hideDivider />
         </div>
         <div className="space-y-6">
-          <p className="font-heading uppercase text-2xl md:text-3xl tracking-tight leading-tight text-brand-text">
+          <p className="font-sans text-lg leading-relaxed text-brand-text">
             {preview}
           </p>
           {buttonLabel && (

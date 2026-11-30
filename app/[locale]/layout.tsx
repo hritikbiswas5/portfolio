@@ -64,6 +64,17 @@ export default async function LocaleLayout({
   const footerT = await getTranslations('footer')
   const settings = await client.fetch(siteSettingsQuery)
 
+  const navLinks = [
+    {
+      label: t('projects'),
+      href: `/${locale}/projects`,
+    },
+    {
+      label: t('about'),
+      href: `/${locale}/about`,
+    },
+  ]
+
   return (
     <html
       lang={locale}
@@ -73,21 +84,14 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <Navbar
             locale={locale}
-            links={[
-              {
-                label: t('projects'),
-                href: `/${locale}/projects`,
-              },
-              {
-                label: t('about'),
-                href: `/${locale}/about`,
-              },
-            ]}
+            brand={settings?.fullName}
+            links={navLinks}
           />
           <main>
             {children}
           </main>
           <Footer
+            name={settings?.fullName}
             footerText={settings?.footerText}
             copyright={settings?.copyright}
             github={settings?.github}
