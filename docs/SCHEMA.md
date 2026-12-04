@@ -94,8 +94,7 @@ Global SEO only.
 * Site Title  
 * Site Description  
 * Keywords  
-* Default Open Graph Image  
-* Favicon
+* Default Open Graph Image
 
 ---
 

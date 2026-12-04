@@ -24,7 +24,6 @@ export default defineType({
     defineField({name:'siteDescription',type:'text'}),
     defineField({name:'keywords',type:'array',of:[{type:'string'}]}),
     defineField({name:'defaultOgImage',type:'image'}),
-    defineField({name:'favicon',type:'image'}),
     defineField({name:'footerText',type:'string'}),
     defineField({name:'copyright',type:'string'}),
     defineField({name:'defaultLanguage',type:'string'}),

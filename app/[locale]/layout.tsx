@@ -21,15 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
     title: settings?.siteTitle ?? settings?.fullName ?? '',
     description: settings?.siteDescription ?? undefined,
-    icons: settings?.faviconUrl
-  ? {
-      icon: [
-        { url: `${settings.faviconUrl}?w=48&h=48&fm=png`, type: 'image/png', sizes: '48x48' },
-        { url: `${settings.faviconUrl}?w=192&h=192&fm=png`, type: 'image/png', sizes: '192x192' }
-      ],
-      apple: `${settings.faviconUrl}?w=180&h=180&fm=png`
-    }
-  : undefined,
     openGraph: settings?.ogImageUrl
       ? {
           images: [{ url: settings.ogImageUrl, width: 1200, height: 630 }]
