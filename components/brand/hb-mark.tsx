@@ -21,7 +21,7 @@ export default function HbMark({ className }: { className?: string }) {
         y="390"
         width="200"
         height="32"
-        className="fill-brand-accent [transform-box:fill-box] origin-center transition-transform duration-150 ease-out motion-reduce:transition-none group-hover:scale-x-[1.75] group-focus-visible:scale-x-[1.75]"
+        className="fill-brand-accent transform-fill origin-center transition-transform duration-150 ease-out motion-reduce:transition-none group-hover:scale-x-[1.75] group-focus-visible:scale-x-[1.75]"
       />
     </svg>
   )
