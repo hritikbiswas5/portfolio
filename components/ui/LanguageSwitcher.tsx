@@ -1,55 +1,54 @@
 'use client'
 
-import { useRouter, usePathname } from 'next/navigation'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useOptimistic, useTransition } from 'react'
+import { useTranslations } from 'next-intl'
+import { usePathname, useRouter } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
+import { ToggleGroup, ToggleGroupItem } from './toggle-group'
 
 export default function LanguageSwitcher({ locale }: { locale: Locale }) {
   const router = useRouter()
   const pathname = usePathname()
-  const shouldReduceMotion = useReducedMotion()
+  const t = useTranslations('navigation')
+  const [, startTransition] = useTransition()
+  const [optimisticLocale, setOptimisticLocale] = useOptimistic<Locale>(locale)
 
-  const handleSwitch = (nextLocale: Locale) => {
-    if (nextLocale === locale) return
-    const segments = pathname.split('/')
-    segments[1] = nextLocale
-    router.push(segments.join('/'))
+  const switchLocale = (next: Locale) => {
+    startTransition(() => {
+      setOptimisticLocale(next)
+      router.replace(pathname, { locale: next, scroll: false })
+    })
   }
 
   return (
-    <div
-      role="group"
-      aria-label="Language"
-      className="inline-flex items-center gap-2 font-mono text-sm font-medium uppercase tracking-[0.18em]"
+    <ToggleGroup
+      aria-label={t('language')}
+      value={[optimisticLocale]}
+      onValueChange={(value) => {
+        const next = value[0]
+        if (next && next !== optimisticLocale) switchLocale(next as Locale)
+      }}
     >
-      {routing.locales.map((loc, i) => (
-        <div key={loc} className="flex items-center">
-          {i > 0 && <span className="mr-2 text-brand-border select-none">|</span>}
-          <button
-            type="button"
-            onClick={() => handleSwitch(loc)}
-            aria-current={locale === loc ? 'true' : undefined}
-            className={`relative w-8 pb-1 text-center transition-colors duration-200 ${
-              locale === loc
-                ? 'text-brand-accent'
-                : 'text-brand-muted-readable hover:text-brand-text'
-            }`}
+      {routing.locales.map((loc, i) => {
+        const corner =
+          i === 0
+            ? 'rounded-l-[2px]'
+            : i === routing.locales.length - 1
+              ? 'rounded-r-[2px]'
+              : ''
+        const divider = i > 0 ? 'border-l border-brand-border' : ''
+        return (
+          <ToggleGroupItem
+            key={loc}
+            value={loc}
+            lang={loc}
+            aria-label={t(loc === 'en' ? 'languageEn' : 'languageDe')}
+            className={`${corner} ${divider}`.trim() || undefined}
           >
             {loc.toUpperCase()}
-            {locale === loc && (
-              <motion.span
-                layoutId="lang-underline"
-                className="absolute bottom-0 left-0 h-px w-8 bg-brand-accent"
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { duration: 0.15, ease: 'easeOut' }
-                }
-              />
-            )}
-          </button>
-        </div>
-      ))}
-    </div>
+          </ToggleGroupItem>
+        )
+      })}
+    </ToggleGroup>
   )
 }

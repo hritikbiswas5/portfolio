@@ -74,7 +74,6 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <Navbar
             locale={locale}
-            brand={settings?.fullName}
             links={navLinks}
           />
           <main>

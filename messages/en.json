@@ -1,7 +1,11 @@
 {
   "navigation": {
     "projects": "Projects",
-    "about": "About"
+    "about": "About",
+    "homeAriaLabel": "Hritik Biswas, home",
+    "language": "Language",
+    "languageEn": "English",
+    "languageDe": "Deutsch"
   },
   "homepage": {
     "projects": {

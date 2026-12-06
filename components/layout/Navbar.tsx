@@ -5,20 +5,22 @@ import type { Locale } from '@/i18n/routing'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, useReducedMotion } from 'framer-motion'
+import { useTranslations } from 'next-intl'
 import { Link as I18nLink } from '@/i18n/navigation'
 import LanguageSwitcher from '../ui/LanguageSwitcher'
+import HbMark from '../brand/hb-mark'
 
 const MotionLink = motion.create(Link)
 
 type NavbarProps = {
   locale: Locale
-  brand?: string
   links: { label: string; href: string }[]
 }
 
-export default function Navbar({ locale, brand, links }: NavbarProps) {
+export default function Navbar({ locale, links }: NavbarProps) {
   const pathname = usePathname()
   const reduce = useReducedMotion()
+  const t = useTranslations('navigation')
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -31,14 +33,13 @@ export default function Navbar({ locale, brand, links }: NavbarProps) {
   return (
     <nav className={`sticky top-0 z-50 w-full border-b ${scrolled ? 'bg-brand-bg border-brand-border' : 'bg-transparent border-transparent'}`}>
       <div className="max-w-360 mx-auto px-6 flex items-center justify-between h-16">
-        {brand && (
-          <I18nLink
-            href="/"
-            className="font-heading font-bold uppercase tracking-tight text-base sm:text-lg text-brand-text transition-colors duration-150 hover:text-brand-accent focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-          >
-            {brand}
-          </I18nLink>
-        )}
+        <I18nLink
+          href="/"
+          aria-label={t('homeAriaLabel')}
+          className="group inline-flex items-center focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+        >
+          <HbMark />
+        </I18nLink>
         <div className="flex items-center gap-6">
           <div className="hidden sm:flex gap-6">
             {links.map((link) => {
