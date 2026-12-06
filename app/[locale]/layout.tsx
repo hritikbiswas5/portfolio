@@ -14,8 +14,14 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSiteSettings()
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const settings = await getSiteSettings(locale)
 
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
@@ -52,7 +58,7 @@ export default async function LocaleLayout({
   const messages = await getMessages()
   const t = await getTranslations('navigation')
   const footerT = await getTranslations('footer')
-  const settings = await getSiteSettings()
+  const settings = await getSiteSettings(locale)
 
   const navLinks = [
     {

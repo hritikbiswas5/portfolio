@@ -3,7 +3,8 @@ import home from '../schemas/home'
 import project from '../schemas/project'
 import experience from '../schemas/experience'
 import education from '../schemas/education'
+import {localizedString, localizedText, localizedPortableText, localizedStringArray} from '../schemas/objects/localized'
 
 export const schema = {
-  types: [siteSettings, home, project, experience, education],
+  types: [siteSettings, home, project, experience, education, localizedString, localizedText, localizedPortableText, localizedStringArray],
 }

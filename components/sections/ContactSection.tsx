@@ -23,7 +23,7 @@ export default function ContactSection({ heading, description, buttonLabel, emai
         <p className="font-sans text-brand-muted-readable text-base md:text-lg max-w-xl mx-auto mt-4">
           {description}
         </p>
-        <div className="mt-8 flex items-center justify-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           {buttonLabel && email && (
             <a href={`mailto:${email}`} className={buttonVariants({ variant: "primary", className: "flex items-center gap-2" })}>
               <Mail size={16} aria-hidden="true" />

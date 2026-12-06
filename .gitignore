@@ -23,6 +23,9 @@ test-results/
 # production
 /build
 
+# Sanity dataset backups (created before content migrations)
+backups/
+
 # misc
 .DS_Store
 *.pem

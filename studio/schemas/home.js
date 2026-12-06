@@ -1,29 +1,29 @@
-  import {defineType, defineField} from 'sanity'
+import {defineType, defineField} from 'sanity'
 
 export default defineType({
   name:'home',
   title:'Home',
   type:'document',
   fields:[
-    defineField({name:'heroHeading',type:'string'}),
-    defineField({name:'heroSubheading',type:'string'}),
-    defineField({name:'heroDescription',type:'text'}),
-    defineField({name:'primaryCtaLabel',type:'string'}),
+    defineField({name:'heroHeading',type:'localizedString'}),
+    defineField({name:'heroSubheading',type:'localizedString'}),
+    defineField({name:'heroDescription',type:'localizedText'}),
+    defineField({name:'primaryCtaLabel',type:'localizedString'}),
     defineField({name:'primaryCtaLink',type:'string'}),
-    defineField({name:'building',type:'string'}),
-    defineField({name:'learning',type:'string'}),
-    defineField({name:'lookingFor',type:'string'}),
-    defineField({name:'aboutTitle',type:'string'}),
-    defineField({name:'aboutPreview',type:'text'}),
-    defineField({name:'aboutButtonLabel',type:'string'}),
+    defineField({name:'building',type:'localizedString'}),
+    defineField({name:'learning',type:'localizedString'}),
+    defineField({name:'lookingFor',type:'localizedString'}),
+    defineField({name:'aboutTitle',type:'localizedString'}),
+    defineField({name:'aboutPreview',type:'localizedText'}),
+    defineField({name:'aboutButtonLabel',type:'localizedString'}),
     defineField({name:'technicalSnapshot',type:'array',of:[{type:'string'}]}),
-    defineField({name:'featuredProjectsTitle',type:'string'}),
-    defineField({name:'featuredProjectsDescription',type:'text'}),
-    defineField({name:'contactHeading',type:'string'}),
-    defineField({name:'contactDescription',type:'text'}),
-    defineField({name:'contactButtonLabel',type:'string'}),
-    defineField({name:'seoTitle',type:'string'}),
-    defineField({name:'seoDescription',type:'text'}),
+    defineField({name:'featuredProjectsTitle',type:'localizedString'}),
+    defineField({name:'featuredProjectsDescription',type:'localizedText'}),
+    defineField({name:'contactHeading',type:'localizedString'}),
+    defineField({name:'contactDescription',type:'localizedText'}),
+    defineField({name:'contactButtonLabel',type:'localizedString'}),
+    defineField({name:'seoTitle',type:'localizedString'}),
+    defineField({name:'seoDescription',type:'localizedText'}),
     defineField({name:'seoImage',type:'image'})
   ]
 })

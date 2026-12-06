@@ -18,9 +18,10 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
+  setRequestLocale(locale)
   const [home, settings] = await Promise.all([
-    client.fetch(homeQuery),
-    getSiteSettings()
+    client.fetch(homeQuery, { locale }),
+    getSiteSettings(locale)
   ])
 
   const title = home?.seoTitle ?? settings?.siteTitle ?? settings?.fullName ?? ''
@@ -59,9 +60,9 @@ export default async function HomePage({
   }
 
   const [home, settings, featuredProjects, t] = await Promise.all([
-    client.fetch(homeQuery),
-    getSiteSettings(),
-    client.fetch(featuredProjectsQuery),
+    client.fetch(homeQuery, { locale }),
+    getSiteSettings(locale),
+    client.fetch(featuredProjectsQuery, { locale }),
     getTranslations('homepage')
   ])
 
