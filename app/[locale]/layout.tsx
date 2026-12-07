@@ -9,6 +9,7 @@ import { spaceGrotesk, inter, jetbrainsMono } from '../../lib/fonts'
 import Navbar from '../../components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { getSiteSettings } from '@/lib/sanity'
+import { getSiteUrl, localeAlternates } from '@/lib/metadata'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -24,7 +25,7 @@ export async function generateMetadata({
   const settings = await getSiteSettings(locale)
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+    metadataBase: getSiteUrl(),
     title: settings?.siteTitle ?? settings?.fullName ?? '',
     description: settings?.siteDescription ?? undefined,
     openGraph: settings?.ogImageUrl
@@ -32,12 +33,7 @@ export async function generateMetadata({
           images: [{ url: settings.ogImageUrl, width: 1200, height: 630 }]
         }
       : undefined,
-    alternates: {
-      languages: {
-        en: '/en',
-        de: '/de'
-      }
-    }
+    alternates: localeAlternates(locale, '/')
   }
 }
 

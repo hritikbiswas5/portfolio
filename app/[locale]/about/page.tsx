@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { PortableTextBlock } from '@portabletext/react'
 import { routing } from '@/i18n/routing'
-import { Link, getPathname } from '@/i18n/navigation'
+import { Link } from '@/i18n/navigation'
+import { localeAlternates } from '@/lib/metadata'
 import Section from '@/components/layout/Section'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Divider from '@/components/ui/Divider'
@@ -105,13 +106,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: {
-      canonical: getPathname({ locale, href: '/about' }),
-      languages: {
-        en: '/en/about',
-        de: '/de/about'
-      }
-    },
+    alternates: localeAlternates(locale, '/about'),
     openGraph: {
       title,
       description,
@@ -409,7 +404,7 @@ export default async function AboutPage({
                               <Link
                                 key={project.slug}
                                 href={`/projects/${project.slug}`}
-                                className="font-mono text-sm break-words text-brand-text transition-colors hover:text-brand-accent focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                                className="font-mono text-sm break-words text-brand-text transition-colors hover:text-brand-accent focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
                               >
                                 {project.title} →
                               </Link>

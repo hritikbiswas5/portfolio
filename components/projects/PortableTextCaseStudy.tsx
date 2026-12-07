@@ -61,7 +61,7 @@ function buildComponents(altFallback: string): PortableTextComponents {
           href={value?.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-brand-accent hover:text-brand-accent-dim underline underline-offset-4 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+          className="text-brand-accent hover:text-brand-accent-dim underline underline-offset-4 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
         >
           {children}
         </a>

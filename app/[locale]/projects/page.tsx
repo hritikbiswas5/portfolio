@@ -2,7 +2,7 @@ import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
-import { getPathname } from '@/i18n/navigation'
+import { localeAlternates } from '@/lib/metadata'
 import Section from '@/components/layout/Section'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Divider from '@/components/ui/Divider'
@@ -39,13 +39,7 @@ export async function generateMetadata({
   return {
     title: t('listTitle'),
     description: meta('description'),
-    alternates: {
-      canonical: getPathname({ locale, href: '/projects' }),
-      languages: {
-        en: '/en/projects',
-        de: '/de/projects'
-      }
-    }
+    alternates: localeAlternates(locale, '/projects')
   }
 }
 

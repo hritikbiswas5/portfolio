@@ -50,6 +50,15 @@
     "githubAriaLabel": "GitHub-Profil",
     "linkedinAriaLabel": "LinkedIn-Profil"
   },
+  "errors": {
+    "notFoundLabel": "404",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundMessage": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "errorLabel": "FEHLER",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "errorMessage": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut.",
+    "backHome": "Zur Startseite"
+  },
   "projects": {
     "label": "PROJEKTE",
     "listTitle": "Projekte",

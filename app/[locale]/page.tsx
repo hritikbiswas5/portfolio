@@ -10,7 +10,7 @@ import AboutSection from '@/components/sections/AboutSection'
 import ContactSection from '@/components/sections/ContactSection'
 import client, { getSiteSettings } from '@/lib/sanity'
 import { homeQuery, featuredProjectsQuery } from '@/lib/queries'
-import { getPathname } from '@/i18n/navigation'
+import { localeAlternates } from '@/lib/metadata'
 
 export async function generateMetadata({
   params
@@ -30,13 +30,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: {
-      canonical: getPathname({ locale, href: '/' }),
-      languages: {
-        en: '/en',
-        de: '/de'
-      }
-    },
+    alternates: localeAlternates(locale, '/'),
     openGraph: {
       title,
       description,

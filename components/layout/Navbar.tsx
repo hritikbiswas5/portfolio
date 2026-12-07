@@ -36,7 +36,7 @@ export default function Navbar({ locale, links }: NavbarProps) {
         <I18nLink
           href="/"
           aria-label={t('homeAriaLabel')}
-          className="group inline-flex items-center focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+          className="group inline-flex items-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
         >
           <HbMark />
         </I18nLink>
@@ -49,7 +49,7 @@ export default function Navbar({ locale, links }: NavbarProps) {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`group font-mono text-sm font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent 
+                  className={`group font-mono text-sm font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent 
                     ${active ? 'text-brand-accent' : 'text-brand-muted-readable hover:text-brand-text'}`}
                   whileHover={reduce ? undefined : { y: -2 }}
                   transition={{ duration: 0.15, ease: 'easeOut' }}

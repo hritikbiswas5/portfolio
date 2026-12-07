@@ -4,7 +4,8 @@ import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
-import { Link, getPathname } from '@/i18n/navigation'
+import { Link } from '@/i18n/navigation'
+import { localeAlternates } from '@/lib/metadata'
 import Section from '@/components/layout/Section'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Divider from '@/components/ui/Divider'
@@ -73,13 +74,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: {
-      canonical: getPathname({ locale, href: `/projects/${slug}` }),
-      languages: {
-        en: `/en/projects/${slug}`,
-        de: `/de/projects/${slug}`
-      }
-    },
+    alternates: localeAlternates(locale, `/projects/${slug}`),
     openGraph: {
       title,
       description,
@@ -143,7 +138,7 @@ export default async function ProjectDetailPage({
     return (
       <Link
         href={`/projects/${item.slug}`}
-        className="group border border-brand-border bg-brand-surface card-treatment p-6 transition-colors hover:border-brand-text focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+        className="group border border-brand-border bg-brand-surface card-treatment p-6 transition-colors hover:border-brand-text focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
       >
         <span className="font-mono text-xs uppercase tracking-widest text-brand-muted-readable transition-colors group-hover:text-brand-text">
           {detail(direction)}
