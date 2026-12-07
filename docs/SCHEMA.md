@@ -588,6 +588,56 @@ Education
 
 ---
 
+# **Schema 6 — About**
+
+**Type:** Singleton
+
+## **Purpose**
+
+Stores the unique content of the About page.
+
+It does **not** own global identity or contact information, experience or education. Those are read from their own schemas.
+
+---
+
+## **Content**
+
+* Page Title
+* Bio (Portable Text)
+
+---
+
+## **SEO**
+
+About-page-specific SEO only.
+
+* Title
+* Description
+
+---
+
+## **Relationships**
+
+About
+
+│
+
+└── About Page
+
+    ├── Header (Page Title)
+
+    ├── Intro (Bio)
+
+    ├── Experience
+
+    │     └── Experience Documents
+
+    └── Education
+
+          └── Education Documents
+
+---
+
 # **Architecture Summary**
 
 Site Settings (Singleton)
@@ -607,6 +657,16 @@ Site Settings (Singleton)
 ├── Footer
 
 └── Localization
+
+About (Singleton)
+
+│
+
+├── Page Title
+
+├── Bio
+
+└── SEO
 
 Home (Singleton)
 

@@ -9,6 +9,9 @@ export const structure = (S) =>
       S.listItem().title('Home').child(
         S.document().schemaType('home').documentId('home')
       ),
+      S.listItem().title('About').child(
+        S.document().schemaType('about').documentId('about')
+      ),
       S.divider(),
       S.documentTypeListItem('project').title('Projects'),
       S.documentTypeListItem('experience').title('Experience'),

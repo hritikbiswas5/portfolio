@@ -106,6 +106,44 @@
       "Prototyping": "Prototyping"
     }
   },
+  "about": {
+    "label": "ÜBER MICH",
+    "title": "Über mich",
+    "fallbackDescription": "Berufserfahrung und Ausbildung von Hritik Biswas, Automation & Robotics Engineer.",
+    "photoAlt": "{name}, {title}",
+    "present": "heute",
+    "meta": {
+      "statusLabel": "STATUS",
+      "locationLabel": "ORT"
+    },
+    "introLabel": "PROFIL",
+    "introTitle": "Profil",
+    "bioFallback": "Mein Profiltext wird vorbereitet. Berufserfahrung und Ausbildung unten geben bereits einen Überblick über meinen Werdegang.",
+    "interestsLabel": "INTERESSEBEREICHE",
+    "experienceLabel": "ERFAHRUNG",
+    "experienceTitle": "Berufserfahrung",
+    "employmentTypeLabel": "BESCHÄFTIGUNG",
+    "locationLabel": "ORT",
+    "narrativeLabel": "VERLAUF",
+    "achievementsLabel": "ERFOLGE",
+    "educationLabel": "AUSBILDUNG",
+    "educationTitle": "Ausbildung",
+    "programLabel": "STUDIENGANG",
+    "languageLabel": "UNTERRICHTSSPRACHE",
+    "academicFocusLabel": "AKADEMISCHER FOKUS",
+    "thesisLabel": "ABSCHLUSSARBEIT",
+    "supervisorLabel": "BETREUUNG",
+    "overviewLabel": "ÜBERSICHT",
+    "technologiesLearnedLabel": "ERLERNT TECHNOLOGIEN",
+    "keyProjectsLabel": "SCHLÜSSELPROJEKTE",
+    "viewProject": "Projekt ansehen",
+    "closingLabel": "KONTAKT",
+    "closingTitle": "Kontakt aufnehmen",
+    "contactButton": "Kontaktieren",
+    "resumeLabel": "Lebenslauf",
+    "githubLabel": "GitHub",
+    "linkedinLabel": "LinkedIn"
+  },
   "meta": {
     "description": "Persönliches Portfolio von Hritik Biswas — Student für Automation und Robotik an der TU Dortmund."
   }

@@ -106,6 +106,44 @@
       "Prototyping": "Prototyping"
     }
   },
+  "about": {
+    "label": "ABOUT",
+    "title": "About",
+    "fallbackDescription": "Experience and education of Hritik Biswas, Automation & Robotics engineer.",
+    "photoAlt": "{name}, {title}",
+    "present": "Present",
+    "meta": {
+      "statusLabel": "STATUS",
+      "locationLabel": "LOC"
+    },
+    "introLabel": "PROFILE",
+    "introTitle": "Profile",
+    "bioFallback": "My bio is being prepared. In the meantime, the experience and education below give an overview of my background.",
+    "interestsLabel": "AREAS OF INTEREST",
+    "experienceLabel": "EXPERIENCE",
+    "experienceTitle": "Experience",
+    "employmentTypeLabel": "EMPLOYMENT TYPE",
+    "locationLabel": "LOCATION",
+    "narrativeLabel": "NARRATIVE",
+    "achievementsLabel": "ACHIEVEMENTS",
+    "educationLabel": "EDUCATION",
+    "educationTitle": "Education",
+    "programLabel": "PROGRAM",
+    "languageLabel": "LANGUAGE",
+    "academicFocusLabel": "ACADEMIC FOCUS",
+    "thesisLabel": "THESIS",
+    "supervisorLabel": "SUPERVISOR",
+    "overviewLabel": "OVERVIEW",
+    "technologiesLearnedLabel": "TECHNOLOGIES LEARNED",
+    "keyProjectsLabel": "KEY PROJECTS",
+    "viewProject": "View Project",
+    "closingLabel": "CONTACT",
+    "closingTitle": "Get in Touch",
+    "contactButton": "Contact",
+    "resumeLabel": "Resume",
+    "githubLabel": "GitHub",
+    "linkedinLabel": "LinkedIn"
+  },
   "meta": {
     "description": "Personal portfolio of Hritik Biswas — Automation & Robotics student at TU Dortmund."
   }
