@@ -50,6 +50,62 @@
     "githubAriaLabel": "GitHub-Profil",
     "linkedinAriaLabel": "LinkedIn-Profil"
   },
+  "projects": {
+    "label": "PROJEKTE",
+    "listTitle": "Projekte",
+    "emptyTitle": "Noch keine Projekte",
+    "emptyMessage": "Arbeit an neuen Fallstudien läuft. Neue Projekte erscheinen hier.",
+    "linkLabel": "Projekt ansehen",
+    "statusLabel": "STATUS",
+    "yearLabel": "JAHR",
+    "categoryLabel": "KATEGORIE",
+    "detail": {
+      "overviewLabel": "ÜBERSICHT",
+      "overviewTitle": "Überblick",
+      "problemLabel": "PROBLEM",
+      "problemTitle": "Problemstellung",
+      "caseStudyLabel": "FALLSTUDIE",
+      "caseStudyTitle": "Fallstudie",
+      "technologiesLabel": "STACK",
+      "technologiesTitle": "Technologien",
+      "skillsLabel": "SKILLS",
+      "skillsTitle": "Gezeigte Fähigkeiten",
+      "galleryLabel": "GALERIE",
+      "galleryTitle": "Galerie",
+      "linksLabel": "LINKS",
+      "linksTitle": "Links",
+      "metaLabel": "DETAILS",
+      "metaTitle": "Projekt-Details",
+      "role": "ROLLE",
+      "teamSize": "TEAM",
+      "teamSizeSingular": "Person",
+      "teamSizePlural": "Personen",
+      "duration": "DAUER",
+      "links": {
+        "github": "GitHub",
+        "liveDemo": "Live Demo",
+        "documentation": "Dokumentation",
+        "publication": "Publikation"
+      },
+      "previous": "Vorheriges Projekt",
+      "next": "Nächstes Projekt",
+      "navAriaLabel": "Projekt-Navigation"
+    },
+    "status": {
+      "Completed": "Abgeschlossen",
+      "In Progress": "In Arbeit",
+      "Archived": "Archiviert"
+    },
+    "category": {
+      "Research": "Forschung",
+      "Engineering": "Engineering",
+      "Academic": "Akademisch",
+      "Personal": "Privat",
+      "Client": "Client",
+      "Open Source": "Open Source",
+      "Prototyping": "Prototyping"
+    }
+  },
   "meta": {
     "description": "Persönliches Portfolio von Hritik Biswas — Student für Automation und Robotik an der TU Dortmund."
   }
