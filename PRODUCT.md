@@ -18,7 +18,7 @@ Precise, technically credible, confident. The voice should feel direct and engin
 
 ## Anti-references
 
-Avoid generic SaaS landing-page patterns, decorative gradients, glow effects, glassmorphism, soft rounded cards, beige editorial defaults, cluttered dashboards, and visual noise that competes with the content. The site should not feel like a template, startup marketing page, or over-stylized cyberpunk mockup.
+Avoid generic SaaS landing-page patterns, decorative gradients and glow effects unrelated to the engineering theme (the sanctioned ambient light in DESIGN.md is the only exception), glassmorphism, soft rounded cards, beige editorial defaults, cluttered dashboards, and visual noise that competes with the content. The site should not feel like a template, startup marketing page, or over-stylized cyberpunk mockup.
 
 ## Design Principles
 
