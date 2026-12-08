@@ -40,7 +40,7 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
         )}
        <Divider />
        <div className="p-4 grid gap-4">
-        <h3 className="text-lg font-bold tracking-tight">{title}</h3>
+        <h2 className="text-lg font-bold tracking-tight">{title}</h2>
         <p className="text-sm text-brand-muted-readable leading-relaxed line-clamp-3">{description}</p>
         <div className="flex flex-wrap gap-2">
          {visibleTags.map(t=>(<TechnologyTag key={t} label={t}/>))}

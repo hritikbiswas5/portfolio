@@ -8,7 +8,7 @@ const LOCALE_TAGS: Record<string, string> = {
   de: 'de-DE'
 }
 
-export function formatMonthYear(value: string | undefined, locale: string): string | undefined {
+function formatMonthYear(value: string | undefined, locale: string): string | undefined {
   if (!value) {
     return undefined
   }

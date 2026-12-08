@@ -20,13 +20,13 @@ export default function Footer({ footerText, copyright, github, linkedin, github
         <div className="flex items-center gap-6 md:col-start-3 md:row-start-1 md:justify-end">
           {github && (
             <a href={github} target="_blank" rel="noopener noreferrer" aria-label={githubAriaLabel}
-              className="text-brand-muted hover:text-brand-text transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent">
+              className="text-brand-muted-readable hover:text-brand-text transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent">
               <FaGithub size={20} />
             </a>
           )}
           {linkedin && (
             <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={linkedinAriaLabel}
-              className="text-brand-muted hover:text-brand-text transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent">
+              className="text-brand-muted-readable hover:text-brand-text transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent">
               <FaLinkedin size={20} />
             </a>
           )}

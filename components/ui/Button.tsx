@@ -1,6 +1,4 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
+import { cva } from "class-variance-authority"
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center shrink-0 whitespace-nowrap font-mono text-xs uppercase tracking-widest border transition-colors duration-150 select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50 focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-2",
@@ -12,7 +10,7 @@ const buttonVariants = cva(
         secondary:
           "border-brand-border text-brand-text bg-transparent hover:border-brand-text",
         ghost:
-          "border-transparent text-brand-muted hover:text-brand-text hover:border-brand-border",
+          "border-transparent text-brand-muted-readable hover:text-brand-text hover:border-brand-border",
         danger:
           "border-danger text-danger bg-transparent hover:bg-danger hover:text-brand-bg",
       },
@@ -30,19 +28,4 @@ const buttonVariants = cva(
   }
 )
 
-function Button({
-  className,
-  variant,
-  size,
-  ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
-  return (
-    <ButtonPrimitive
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size }), className)}
-      {...props}
-    />
-  )
-}
-
-export { Button, buttonVariants }
+export { buttonVariants }
