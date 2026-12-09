@@ -70,7 +70,10 @@ export default function TelemetryStripClient({
         </span>
       </span>
       <span className="whitespace-nowrap tabular-nums">
-        {t('scrollLabel')} <span ref={progressRef}>{placeholderScroll}</span>
+        {t('scrollLabel')}{' '}
+        <span ref={progressRef} className="inline-block min-w-[4ch] tabular-nums">
+          {placeholderScroll}
+        </span>
       </span>
     </div>
   )

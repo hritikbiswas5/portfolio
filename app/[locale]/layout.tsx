@@ -10,6 +10,7 @@ import Navbar from '../../components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { getSiteSettings } from '@/lib/sanity'
 import { getSiteUrl, localeAlternates } from '@/lib/metadata'
+import PrePaintScript from '@/components/layout/PrePaintScript'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -74,6 +75,12 @@ export default async function LocaleLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>
+        {/* Hero heading decode: in the initial HTML the browser runs the
+            script during parsing, before first paint. The component renders
+            nothing after the first client mount (e.g. on a locale switch,
+            which remounts this layout); on client-side navigation
+            HeadingDecode re-applies the mark in a layout effect. */}
+        <PrePaintScript />
         <NextIntlClientProvider messages={messages}>
           <Navbar
             locale={locale}

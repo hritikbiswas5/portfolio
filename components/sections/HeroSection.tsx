@@ -18,7 +18,7 @@ export default function HeroSection({title,subtitle,description,cta,metadata}:Pr
  return(
   <section data-hero className="relative -mt-16 flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden pt-20 pb-8 lg:pt-32">
    <AmbientLight />
-   <div className="relative mx-auto flex max-w-360 min-w-0 flex-1 flex-col px-6">
+   <div className="relative mx-auto flex w-full max-w-360 min-w-0 flex-1 flex-col px-6">
     <div className="grid w-full min-w-0 grid-cols-1 gap-y-12 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-16">
     <div className="flex max-w-xl flex-col">
       <h1 className="text-[clamp(4rem,9vw,12rem)] font-bold leading-[0.9] tracking-[-0.04em] min-w-0 wrap-break-word">
@@ -49,7 +49,7 @@ export default function HeroSection({title,subtitle,description,cta,metadata}:Pr
       </div>
      </div>
     </div>
-    <div className="relative mt-auto">
+    <div className="relative mt-auto min-w-0 w-full">
      <TelemetryStrip metadata={metadata} />
     </div>
    </div>

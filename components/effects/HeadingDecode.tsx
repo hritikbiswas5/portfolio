@@ -1,19 +1,24 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import {
+  PENDING_ATTR,
+  PENDING_FAILSAFE_MS,
+  SESSION_KEY,
+} from '@/lib/headingDecode'
 
-const SESSION_KEY = 'heading-decode:played'
+// useLayoutEffect runs before paint, which is what the pending mark needs on
+// client-side navigation; it does not exist on the server, so fall back to
+// useEffect there (effects do not run during SSR anyway).
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect
+
 const MAX_DURATION_MS = 600
 /** Per-character scramble time before the left-to-right resolve phase. */
 const PER_CHAR_RANDOM_MS = 30
 /** The resolve phase always gets at least this much time (600ms cap). */
 const MIN_RESOLVE_MS = 120
 const FONT_READY_TIMEOUT_MS = 200
-const PENDING_ATTR = 'data-decode'
-const PENDING_FAILSAFE_MS = 1500
-
-/** Runs before first paint: marks the page as "decode pending" only if it will play. */
-const PRE_PAINT_SCRIPT = `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('${SESSION_KEY}')==='1')return;d.setAttribute('${PENDING_ATTR}','pending');setTimeout(function(){d.removeAttribute('${PENDING_ATTR}')},${PENDING_FAILSAFE_MS})}catch(e){}})()`
 
 type Segment =
   | { type: 'text'; text: string }
@@ -85,6 +90,33 @@ export default function HeadingDecode({
   className?: string
 }) {
   const cellsRef = useRef<HTMLSpanElement[]>([])
+
+  // The layout persists across client-side navigation, so the pre-paint
+  // script (rendered once in the locale layout) does not run again. Re-apply
+  // the same "decode pending" mark before paint, only when the decode will
+  // actually play, so the final name is not visible before the scramble.
+  useIsomorphicLayoutEffect(() => {
+    if (!text) return
+    let reduced = false
+    try {
+      reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    } catch {
+      reduced = true
+    }
+    if (reduced) return
+    let played = false
+    try {
+      played = sessionStorage.getItem(SESSION_KEY) === '1'
+    } catch {
+      played = true
+    }
+    if (played) return
+    document.documentElement.setAttribute(PENDING_ATTR, 'pending')
+    window.setTimeout(
+      () => document.documentElement.removeAttribute(PENDING_ATTR),
+      PENDING_FAILSAFE_MS
+    )
+  }, [text])
 
   useEffect(() => {
     const reveal = () => document.documentElement.removeAttribute(PENDING_ATTR)
@@ -220,7 +252,6 @@ export default function HeadingDecode({
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_SCRIPT }} />
       <span
         aria-hidden="true"
         data-decode-visual=""
