@@ -1,4 +1,5 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa"
+import AmbientLight from "@/components/effects/AmbientLight"
 
 type FooterProps = {
   footerText?: string
@@ -11,8 +12,9 @@ type FooterProps = {
 
 export default function Footer({ footerText, copyright, github, linkedin, githubAriaLabel, linkedinAriaLabel }: FooterProps) {
   return (
-    <footer className="border-t border-brand-border py-8 md:py-10">
-      <div className="max-w-360 mx-auto px-6 flex flex-col gap-3 md:grid md:grid-cols-3 md:items-center md:gap-6">
+    <footer className="relative overflow-hidden border-t border-brand-border py-8 md:py-10">
+      <AmbientLight intensity={0.55} />
+      <div className="relative z-10 max-w-360 mx-auto px-6 flex flex-col gap-3 md:grid md:grid-cols-3 md:items-center md:gap-6">
         <span className="font-mono text-sm text-brand-muted-readable md:col-start-1 md:row-start-1">{copyright}</span>
         {footerText && (
           <span className="font-mono text-xs text-brand-muted-readable md:col-start-2 md:row-start-1 md:text-center">{footerText}</span>

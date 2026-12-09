@@ -5,6 +5,7 @@ import SectionHeader from "@/components/ui/SectionHeader"
 import Grid from "@/components/layout/Grid"
 
 import CornerBracketFrame from "@/components/ui/CornerBracketFrame"
+import CardSpotlight from "@/components/effects/CardSpotlight"
 import MotionReveal from "@/components/shared/MotionReveal"
 import { useState, useRef, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
@@ -62,6 +63,7 @@ function FocusCard({title,content,readMoreLabel,showLessLabel}:FocusCardProps){
 
   return (
     <CornerBracketFrame>
+      <CardSpotlight className="h-full">
       <motion.div layout className="bg-brand-surface border border-brand-border rounded-[2px] card-treatment p-4 flex flex-col h-full">
         <h3 className="text-xs mb-4">[ {title} ]</h3>
         <motion.div layout style={{flex: '1 1 auto'}} className="relative overflow-hidden">
@@ -83,6 +85,7 @@ function FocusCard({title,content,readMoreLabel,showLessLabel}:FocusCardProps){
           </div>
         )}
       </motion.div>
+      </CardSpotlight>
     </CornerBracketFrame>
   )
 }
@@ -109,7 +112,7 @@ export default function FocusGrid({data,label,title,fallback,cardLabels}:Props){
     <Section>
     <MotionReveal>
      <SectionHeader label={label} title={title} />
-     {sections.length > 0 ? (
+     {renderedSections.length > 0 ? (
        <Grid columns={3} className="mt-8">
          {renderedSections}
        </Grid>

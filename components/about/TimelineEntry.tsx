@@ -1,5 +1,6 @@
 import { ReactNode } from 'react'
 import { formatDateRange } from '@/lib/dates'
+import CardSpotlight from '@/components/effects/CardSpotlight'
 
 type TimelineEntryProps = {
   startDate?: string
@@ -15,6 +16,7 @@ export default function TimelineEntry({ startDate, endDate, locale, presentLabel
   const dates = formatDateRange(startDate, endDate, locale, presentLabel)
 
   return (
+    <CardSpotlight>
     <article className="border border-brand-border bg-brand-surface card-treatment motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-[2px]">
       <div className="grid md:grid-cols-[190px_1fr]">
         <div className="border-b border-brand-border p-5 md:border-b-0 md:border-r md:p-6">
@@ -30,5 +32,6 @@ export default function TimelineEntry({ startDate, endDate, locale, presentLabel
         </div>
       </div>
     </article>
+    </CardSpotlight>
   )
 }

@@ -3,6 +3,7 @@ import TechnologyTag from "@/components/ui/TechnologyTag"
 import Divider from "@/components/ui/Divider"
 import LinkArrow from "@/components/ui/LinkArrow"
 import CornerBracketFrame from "@/components/ui/CornerBracketFrame"
+import CardSpotlight from "@/components/effects/CardSpotlight"
 
 const MAX_VISIBLE_TAGS = 4
 
@@ -32,6 +33,7 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
 
   return(
     <CornerBracketFrame className="h-full">
+      <CardSpotlight className="h-full">
       <article className="grid h-full border border-brand-border bg-brand-surface card-treatment">
         {image && (
         <div className="relative w-full aspect-4/3">
@@ -59,6 +61,7 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
         </div>
        </div>
       </article>
+      </CardSpotlight>
     </CornerBracketFrame>
   )
 }

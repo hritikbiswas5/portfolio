@@ -219,6 +219,68 @@ code, .mono {
   }
 }
 
+/* Card spotlight + scan sweep (Pass 2a). The host div (.card-spotlight)
+   carries --mx/--my/--card-h, set imperatively by CardSpotlight on
+   pointermove. Fine-pointer devices only; disabled under reduced motion.
+   The overlay is a sibling of the card content, so corner brackets rendered
+   outside it are never clipped. */
+.card-spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-spotlight:hover .card-spotlight-overlay {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-spotlight-overlay {
+    transition: none;
+  }
+}
+
+.card-spotlight-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent) 8%, transparent),
+    transparent 100%
+  );
+}
+
+/* Fades out at the end so the line does not rest at the card's bottom edge
+   while hover is still active. */
+@keyframes card-scan-sweep {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(var(--card-h, 480px)); opacity: 0; }
+}
+
+.card-spotlight-scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-spotlight:hover .card-spotlight-scan {
+    animation: card-scan-sweep 600ms linear forwards;
+  }
+}
+
 .marquee-mask {
   -webkit-mask-image: linear-gradient(90deg, transparent 0px, black 64px, black calc(100% - 64px), transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0px, black 64px, black calc(100% - 64px), transparent 100%);

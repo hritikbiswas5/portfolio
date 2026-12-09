@@ -90,15 +90,17 @@ Soft guidance. The visual reviewer reports deviations as Suggestions, never as C
 The elements that give the site its character. Each has strict rules so the result stays
 disciplined. Status: **live** = in the codebase, **planned** = not yet built.
 
-### Ambient light (planned)
-- Hero and footer only. 2–3 radial layers, light source is the accent token via
-  `color-mix()`, max 25% opacity. No `filter: blur`; use soft gradient stops.
+### Ambient light (live)
+- Hero and footer only — both live. One component (`components/effects/AmbientLight.tsx`)
+  serves both; the footer passes a lower `intensity`. 2–3 radial layers, light source is
+  the accent token via `color-mix()`, max 25% opacity. No `filter: blur`; use soft
+  gradient stops.
 - Slow drift: `transform` only, 24–36s, `ease-in-out`, alternate. A faint static noise
   texture (about 4% opacity) keeps it from reading as a SaaS blob.
 - `aria-hidden`, `pointer-events-none`, clipped inside its section, behind content.
 - Text over it must still pass WCAG AA. Pauses when off-screen. Static under reduced motion.
 
-### Robot arm (planned)
+### Robot arm (live)
 - The hero's signature moment: an inline SVG Universal Robots–style planar cobot in
   blueprint style: 1px linework, outlined tubes with rounded ends, round joint caps with
   outer ring, inner circle and crosshair, a base pedestal with cylindrical shoulder
@@ -116,7 +118,7 @@ disciplined. Status: **live** = in the codebase, **planned** = not yet built.
 - Reduced motion: fixed pose, no tracking, no sweep. Decorative: `aria-hidden`.
 - A static terminal-green status dot is allowed on its panel.
 
-### Telemetry strip (planned)
+### Telemetry strip (live)
 - Extends the metadata strip with a live `Europe/Berlin` clock and a scroll-progress readout.
 - Stable placeholder until mounted (no hydration mismatch). Labels come from `messages/*.json`.
 
@@ -129,7 +131,7 @@ disciplined. Status: **live** = in the codebase, **planned** = not yet built.
   `useScroll`), linking sections and running along the About timeline.
 - Reduced motion: fully drawn, no animation.
 
-### Card spotlight and scan sweep (planned)
+### Card spotlight and scan sweep (live)
 - Fine-pointer devices only. A faint cursor-following radial highlight (accent via
   `color-mix()`, max 8%) and a single `1px` scan line that crosses the card once on hover
   (600ms, linear). Card shadow and border do not change.
