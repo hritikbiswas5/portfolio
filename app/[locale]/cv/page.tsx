@@ -78,7 +78,7 @@ export default async function CvPage({
               <SectionLabel label={t('label')} />
               <h1 className="text-4xl md:text-5xl font-bold">{t('title')}</h1>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col items-center gap-3 md:flex-row md:flex-wrap md:items-center">
               <Link
                 href="/"
                 locale={locale}
@@ -88,7 +88,12 @@ export default async function CvPage({
                 {t('back')}
               </Link>
               {resumeUrl && (
-                <>
+                /* The two action buttons are desktop-only: on mobile the card
+                   below is the single place for Open PDF / Download, so the
+                   header must not repeat them. `hidden md:flex` on a wrapper
+                   (not on the buttons) because buttonVariants' base
+                   `inline-flex` would otherwise override a plain `hidden`. */
+                <div className="hidden md:flex md:gap-3">
                   <a
                     href={withDownloadName(resumeUrl)}
                     download={CV_DOWNLOAD_NAME}
@@ -106,7 +111,7 @@ export default async function CvPage({
                     <ExternalLink size={16} aria-hidden="true" />
                     {t('openNewTab')}
                   </a>
-                </>
+                </div>
               )}
             </div>
           </div>
@@ -162,7 +167,7 @@ export default async function CvPage({
                   <p className="mt-2 font-sans text-base leading-relaxed text-brand-muted-readable">
                     {t('mobileMessage')}
                   </p>
-                  <div className="mt-6 flex flex-wrap gap-3">
+                  <div className="mt-6 flex flex-col items-center gap-3">
                     <a
                       href={resumeUrl}
                       target="_blank"
