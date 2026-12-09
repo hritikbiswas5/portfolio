@@ -19,7 +19,9 @@
     "metadata": {
       "statusLabel": "STATUS",
       "locationLabel": "LOC",
-      "revision": "REV 1.0"
+      "revision": "REV 1.0",
+      "clockLabel": "T",
+      "scrollLabel": "SCROLL"
     },
     "tech": {
       "label": "TECH",

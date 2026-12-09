@@ -137,6 +137,88 @@ code, .mono {
   .tech-marquee { animation: none !important }
 }
 
+/* Ambient light — hero only. Soft gradient stops (no blur), transform-only drift. */
+.ambient-layer {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ambient-layer-1 {
+  top: -32%;
+  right: -18%;
+  width: 72%;
+  height: 132%;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--color-accent) 25%, transparent) 0%,
+    transparent 70%
+  );
+  animation: ambient-drift-1 24s ease-in-out infinite alternate;
+}
+
+.ambient-layer-2 {
+  top: -12%;
+  left: -32%;
+  width: 56%;
+  height: 124%;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--color-accent) 14%, transparent) 0%,
+    transparent 70%
+  );
+  animation: ambient-drift-2 30s ease-in-out infinite alternate;
+}
+
+.ambient-layer-3 {
+  bottom: -34%;
+  right: 8%;
+  width: 48%;
+  height: 104%;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--color-accent) 18%, transparent) 0%,
+    transparent 72%
+  );
+  animation: ambient-drift-3 36s ease-in-out infinite alternate;
+}
+
+.ambient-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+@keyframes ambient-drift-1 {
+  from { transform: translate3d(-4%, -2%, 0) scale(1); }
+  to { transform: translate3d(5%, 4%, 0) scale(1.06); }
+}
+
+@keyframes ambient-drift-2 {
+  from { transform: translate3d(3%, 5%, 0) scale(1.04); }
+  to { transform: translate3d(-6%, -3%, 0) scale(1); }
+}
+
+@keyframes ambient-drift-3 {
+  from { transform: translate3d(-5%, 3%, 0) scale(1); }
+  to { transform: translate3d(4%, -5%, 0) scale(1.05); }
+}
+
+.ambient-paused .ambient-layer {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-layer-1,
+  .ambient-layer-2,
+  .ambient-layer-3 {
+    animation: none !important;
+  }
+}
+
 .marquee-mask {
   -webkit-mask-image: linear-gradient(90deg, transparent 0px, black 64px, black calc(100% - 64px), transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0px, black 64px, black calc(100% - 64px), transparent 100%);

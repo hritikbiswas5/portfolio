@@ -1,6 +1,9 @@
 import Section from "@/components/layout/Section"
 import { buttonVariants } from "@/components/ui/Button"
 import { Link } from '@/i18n/navigation'
+import AmbientLight from "@/components/effects/AmbientLight"
+import RobotArm from "@/components/effects/RobotArm"
+import TelemetryStrip from "@/components/effects/TelemetryStrip"
 
 type Props={
  title:string
@@ -12,11 +15,10 @@ type Props={
 
 export default function HeroSection({title,subtitle,description,cta,metadata}:Props){
  const subtitleText=subtitle ?? ''
- const metadataText=metadata?.join(' · ') ?? ''
-
  return(
-  <Section bordered={false} className="min-h-screen flex items-center">
-   <div className="grid grid-cols-1 md:grid-cols-[1fr_460px] gap-x-12 md:gap-x-16 gap-y-12 md:items-center w-full min-w-0">
+  <Section bordered={false} dataHero className="relative min-h-screen flex items-center overflow-hidden">
+   <AmbientLight />
+   <div className="relative grid grid-cols-1 md:grid-cols-[1fr_460px] gap-x-12 md:gap-x-16 gap-y-12 md:items-center w-full min-w-0">
     <h1 className="text-[clamp(4rem,9vw,12rem)] font-bold leading-[0.9] tracking-[-0.04em] min-w-0 wrap-break-word">
      {title}
     </h1>
@@ -36,14 +38,13 @@ export default function HeroSection({title,subtitle,description,cta,metadata}:Pr
       </Link>
      </div>
     </div>
-   </div>
-     <div className="mt-20 md:mt-32">
-      <div className="w-full border-t border-b border-brand-border py-3 px-4">
-        <p data-hero-metadata="true" className="font-mono text-sm md:text-base uppercase tracking-widest text-brand-muted-readable">
-         {metadataText}
-        </p>
-      </div>
+    <div className="w-full md:col-start-2">
+     <RobotArm />
     </div>
+   </div>
+      <div className="relative mt-20 md:mt-32">
+       <TelemetryStrip metadata={metadata} />
+     </div>
   </Section>
  )
 }
