@@ -99,15 +99,20 @@ disciplined. Status: **live** = in the codebase, **planned** = not yet built.
 - Text over it must still pass WCAG AA. Pauses when off-screen. Static under reduced motion.
 
 ### Robot arm (planned)
-- The hero's signature moment: an inline SVG two-joint arm in blueprint style: 1px linework,
-  base plate, two links, crosshair joints, two-prong end effector, dashed reach arc, and
-  mono readouts (`θ1`, `θ2`) updated without React re-renders.
+- The hero's signature moment: an inline SVG Universal Robots–style planar cobot in
+  blueprint style: 1px linework, outlined tubes with rounded ends, round joint caps with
+  outer ring, inner circle and crosshair, a base pedestal with cylindrical shoulder
+  housing, a two-finger gripper that stays vertical in world space, a fixed elbow-up pose
+  (single inverse-kinematics branch), dashed reach arc, and mono readouts (`J1`, `J2`,
+  `J3`) updated without React re-renders.
 - Two-link inverse kinematics, targets clamped to reachable range, motion via Framer Motion
   motion values and springs.
 - Desktop: tracks the pointer over the hero. Touch: tracks the finger on the arm container
   only (`touch-action: pan-y`, vertical scroll is never blocked). After about 1.5s without
   input, or when the pointer leaves, it runs a slow autonomous sweep. Pauses off-screen.
-- Layout: right column at `lg+`, below the hero text on mobile. It never overlaps the heading.
+- Layout: at `lg+` the arm panel sits alone in the right column (fixed height, vertically
+  centered, independent of the card text) while the info card sits under the heading in the
+  left column; below `lg` it stacks full-width under the card. It never overlaps the heading.
 - Reduced motion: fixed pose, no tracking, no sweep. Decorative: `aria-hidden`.
 - A static terminal-green status dot is allowed on its panel.
 

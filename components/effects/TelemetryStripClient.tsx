@@ -58,16 +58,16 @@ export default function TelemetryStripClient({
       {metadata.map((item) => (
         <span key={item}>
           {item}
+          <span aria-hidden className="select-none">
+            {' · '}
+          </span>
         </span>
       ))}
-      <span aria-hidden className="select-none">
-        ·
-      </span>
       <span className="whitespace-nowrap tabular-nums">
         {t('clockLabel')} <span ref={clockRef}>{placeholderClock}</span>
-      </span>
-      <span aria-hidden className="select-none">
-        ·
+        <span aria-hidden className="select-none">
+          {' · '}
+        </span>
       </span>
       <span className="whitespace-nowrap tabular-nums">
         {t('scrollLabel')} <span ref={progressRef}>{placeholderScroll}</span>
