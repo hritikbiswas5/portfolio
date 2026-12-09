@@ -91,6 +91,13 @@
   box-sizing: border-box;
 }
 
+/* Hero heading decode (Pass 2b): hide the visual layer before first paint
+   when the scramble is going to play; the inline pre-paint script sets the
+   attribute only in that case, and a 1.5s failsafe removes it. */
+html[data-decode='pending'] [data-decode-visual] {
+  visibility: hidden;
+}
+
 .card-treatment {
   border-radius: 2px !important;
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);

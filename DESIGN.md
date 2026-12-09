@@ -126,9 +126,13 @@ disciplined. Status: **live** = in the codebase, **planned** = not yet built.
 - Corner marks on cards and sections, `1px`, tokens only. On hover they extend slightly
   (200ms, mechanical). Keep using the existing component; do not recreate it.
 
-### Scroll-drawn lines (planned)
+### Scroll-drawn lines (live)
 - `1px` accent or accent-dim lines that draw with scroll progress (`pathLength` via
   `useScroll`), linking sections and running along the About timeline.
+- The section-title divider (`components/ui/Divider.tsx` →
+  `components/effects/SectionDivider.tsx`) draws left to right once on viewport
+  entry: `scaleX` 0→1, 600ms, easeOut, origin left, accent-dim. Card-internal
+  dividers opt out with `plain` and stay plain.
 - Reduced motion: fully drawn, no animation.
 
 ### Card spotlight and scan sweep (live)
@@ -136,10 +140,15 @@ disciplined. Status: **live** = in the codebase, **planned** = not yet built.
   `color-mix()`, max 8%) and a single `1px` scan line that crosses the card once on hover
   (600ms, linear). Card shadow and border do not change.
 
-### Heading decode (planned)
+### Heading decode (live)
 - One-time text "decode" on the hero heading at load, max 600ms, using the heading's own font.
+  Characters resolve left to right from random uppercase letters and digits; each
+  character cell is locked to its final rendered width, so the line never reflows.
+- `components/effects/HeadingDecode.tsx`; the heading text still flows from Sanity
+  through the existing page props.
 - Final text is in the DOM from first render (SSR, SEO, screen readers); scramble characters
-  are visual only. Instant under reduced motion.
+  are visual only. The decode plays once per browser session.
+- Instant under reduced motion.
 
 ## Component Patterns
 

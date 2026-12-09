@@ -139,6 +139,7 @@ export default async function HomePage({
         email={email}
         resume={settings?.resume}
         resumeLabel={t('contact.resumeLabel')}
+        locale={locale}
       />
     </>
   )

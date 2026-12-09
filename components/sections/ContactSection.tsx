@@ -1,4 +1,6 @@
-import { Mail, Download } from "lucide-react"
+import { Mail, FileText } from "lucide-react"
+import type { Locale } from "@/i18n/routing"
+import { Link } from "@/i18n/navigation"
 import Section from "@/components/layout/Section"
 import SectionHeader from "@/components/ui/SectionHeader"
 import { buttonVariants } from "@/components/ui/Button"
@@ -12,9 +14,10 @@ type ContactSectionProps = {
   resume?: string
   resumeLabel: string
   label: string
+  locale: Locale
 }
 
-export default function ContactSection({ heading, description, buttonLabel, email, resume, resumeLabel, label }: ContactSectionProps) {
+export default function ContactSection({ heading, description, buttonLabel, email, resume, resumeLabel, label, locale }: ContactSectionProps) {
   return (
     <Section>
       <MotionReveal>
@@ -31,10 +34,10 @@ export default function ContactSection({ heading, description, buttonLabel, emai
             </a>
           )}
           {resume && (
-            <a href={resume} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "secondary", className: "flex items-center gap-2" })}>
-              <Download size={16} aria-hidden="true" />
+            <Link href="/cv" locale={locale} className={buttonVariants({ variant: "secondary", className: "flex items-center gap-2" })}>
+              <FileText size={16} aria-hidden="true" />
               {resumeLabel}
-            </a>
+            </Link>
           )}
         </div>
       </div>

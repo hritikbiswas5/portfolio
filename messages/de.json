@@ -45,7 +45,7 @@
     },
     "contact": {
       "label": "KONTAKT",
-      "resumeLabel": "CV HERUNTERLADEN"
+      "resumeLabel": "Lebenslauf ansehen"
     }
   },
   "footer": {
@@ -151,9 +151,23 @@
     "closingLabel": "KONTAKT",
     "closingTitle": "Kontakt aufnehmen",
     "contactButton": "Kontaktieren",
-    "resumeLabel": "Lebenslauf",
+    "resumeLabel": "Lebenslauf ansehen",
     "githubLabel": "GitHub",
     "linkedinLabel": "LinkedIn"
+  },
+  "cv": {
+    "label": "LEBENSLAUF",
+    "title": "Lebenslauf",
+    "back": "Zurück",
+    "download": "Herunterladen",
+    "openNewTab": "In neuem Tab öffnen",
+    "openPdf": "PDF öffnen",
+    "iframeTitle": "Lebenslauf von Hritik Biswas (PDF-Betrachter)",
+    "mobileTitle": "Lebenslauf",
+    "mobileMessage": "Im Browser ansehen oder unten herunterladen.",
+    "missingTitle": "Lebenslauf nicht verfügbar",
+    "missingMessage": "Mein Lebenslauf wird vorbereitet. Er erscheint hier in Kürze.",
+    "backHome": "Zur Startseite"
   },
   "meta": {
     "description": "Persönliches Portfolio von Hritik Biswas — Student für Automation und Robotik an der TU Dortmund."

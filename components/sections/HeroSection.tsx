@@ -1,6 +1,7 @@
 import { buttonVariants } from "@/components/ui/Button"
 import { Link } from '@/i18n/navigation'
 import AmbientLight from "@/components/effects/AmbientLight"
+import HeadingDecode from "@/components/effects/HeadingDecode"
 import RobotArm from "@/components/effects/RobotArm"
 import TelemetryStrip from "@/components/effects/TelemetryStrip"
 
@@ -21,7 +22,9 @@ export default function HeroSection({title,subtitle,description,cta,metadata}:Pr
     <div className="grid w-full min-w-0 grid-cols-1 gap-y-12 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-16">
     <div className="flex max-w-xl flex-col">
       <h1 className="text-[clamp(4rem,9vw,12rem)] font-bold leading-[0.9] tracking-[-0.04em] min-w-0 wrap-break-word">
-       {title}
+       {title ? (
+         <HeadingDecode text={title} />
+        ) : null}
       </h1>
       <div className="mt-8 w-full border border-brand-border bg-brand-surface card-treatment">
        <div className="p-8">

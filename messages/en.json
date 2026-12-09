@@ -45,7 +45,7 @@
     },
     "contact": {
       "label": "CONTACT",
-      "resumeLabel": "DOWNLOAD CV"
+      "resumeLabel": "View CV"
     }
   },
   "footer": {
@@ -151,9 +151,23 @@
     "closingLabel": "CONTACT",
     "closingTitle": "Get in Touch",
     "contactButton": "Contact",
-    "resumeLabel": "Resume",
+    "resumeLabel": "View CV",
     "githubLabel": "GitHub",
     "linkedinLabel": "LinkedIn"
+  },
+  "cv": {
+    "label": "CV",
+    "title": "Curriculum Vitae",
+    "back": "Back",
+    "download": "Download",
+    "openNewTab": "Open in new tab",
+    "openPdf": "Open PDF",
+    "iframeTitle": "CV of Hritik Biswas (PDF viewer)",
+    "mobileTitle": "CV",
+    "mobileMessage": "View in your browser or download a copy below.",
+    "missingTitle": "CV not available",
+    "missingMessage": "My CV is being prepared. It will appear here soon.",
+    "backHome": "Back to home"
   },
   "meta": {
     "description": "Personal portfolio of Hritik Biswas — Automation & Robotics student at TU Dortmund."

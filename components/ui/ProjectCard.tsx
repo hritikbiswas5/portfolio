@@ -40,7 +40,7 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
             <Image src={image} alt={title} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
         </div>
         )}
-       <Divider />
+       <Divider plain />
        <div className="p-4 grid gap-4">
         <h2 className="text-lg font-bold tracking-tight">{title}</h2>
         <p className="text-sm text-brand-muted-readable leading-relaxed line-clamp-3">{description}</p>
