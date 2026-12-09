@@ -22,7 +22,7 @@ export default async function NotFound() {
           <span className="font-mono text-sm uppercase tracking-widest text-brand-accent">
             [ {t('notFoundLabel')} ]
           </span>
-          <h1 className="text-4xl md:text-5xl font-bold break-words">
+          <h1 className="text-4xl md:text-5xl font-bold wrap-break-word">
             {t('notFoundTitle')}
           </h1>
           <p className="font-sans text-base md:text-lg leading-relaxed text-brand-muted-readable">

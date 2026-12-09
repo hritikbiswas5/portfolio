@@ -145,7 +145,7 @@ export default async function CvPage({
                   {/* A4 aspect ratio, capped at A4 width (794px at 96dpi) and
                       centered: at 100% page zoom the whole sheet fits in the
                       frame in both dimensions. */}
-                  <div className="mx-auto aspect-[210/297] w-full max-w-[794px]">
+                  <div className="mx-auto aspect-210/297 w-full max-w-198.5">
                     <iframe
                       title={t('iframeTitle')}
                       src={withViewerFragment(resumeUrl)}
