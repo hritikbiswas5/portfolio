@@ -5,7 +5,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { hasLocale } from 'next-intl'
 import { routing } from '../../i18n/routing'
-import { spaceGrotesk, inter, jetbrainsMono } from '../../lib/fonts'
+import { archivo, inter, jetbrainsMono } from '../../lib/fonts'
 import Navbar from '../../components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { getSiteSettings } from '@/lib/sanity'
@@ -72,7 +72,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${archivo.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>
         {/* Hero heading decode: in the initial HTML the browser runs the

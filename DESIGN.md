@@ -43,13 +43,13 @@ No new hex values.
 
 | Token | Class | Font | Use |
 |---|---|---|---|
-| `--font-heading` | `font-heading` | Space Grotesk | Headings |
+| `--font-heading` | `font-heading` | archivo | Headings |
 | `--font-sans` | `font-sans` | Inter | Body copy |
 | `--font-mono` | `font-mono` | JetBrains Mono | Labels, tags, nav, metadata, telemetry readouts, code |
 
 ## Typography
 
-- Display headings: Space Grotesk, uppercase, tight tracking. Hero: `clamp(4rem, 9vw, 12rem)`, weight 700 (Space Grotesk's maximum — never request or render 900). Section titles: `3rem`, weight 700.
+- Display headings: archivo, uppercase, tight tracking. Hero: `clamp(4rem, 9vw, 12rem)`, weight 700 (archivo's maximum — never request or render 900). Section titles: `3rem`, weight 700.
 - Body: Inter, sentence case, `leading-relaxed`.
 - Mono: JetBrains Mono, uppercase, wide tracking. Only for section labels, tags, nav links, metadata strips, telemetry readouts, and code.
 - Never mix display and body fonts in one element.
@@ -65,7 +65,7 @@ The visual reviewer reports violations of this table as Critical.
 | Gradients | Visible gradients only inside Ambient Light layers (see Signature Elements). Nowhere else. |
 | Glow | None on text, borders, buttons, cards, or icons. No glow shadows, no text-shadow glow, including on the terminal green. Ambient Light layers are the only exception. |
 | Colors | Tokens only. Transparency via `color-mix()` of a token. |
-| Fonts | Space Grotesk, Inter, JetBrains Mono only. |
+| Fonts | archivo, Inter, JetBrains Mono only. |
 | Directional indicators | `→` only. Never `>>>`. |
 | Animated properties | Looping animations animate `transform` and `opacity` only. |
 | Reduced motion | Every animation has a `prefers-reduced-motion` fallback (see Motion). |
