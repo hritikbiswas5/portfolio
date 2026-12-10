@@ -71,7 +71,7 @@ export default function ContentRows({ rows, projectTitle }: Props) {
                   {row.label && <SectionLabel label={row.label} />}
                   <h2
                     id={row.id}
-                    className="mt-2 font-heading text-2xl md:text-[1.75rem] font-bold uppercase break-words scroll-mt-24"
+                    className="mt-2 font-heading text-2xl md:text-[1.75rem] font-bold uppercase wrap-break-word scroll-mt-24"
                   >
                     {row.title}
                   </h2>

@@ -50,7 +50,7 @@ export default function GalleryLightbox({
         type="button"
         onClick={() => dialogRef.current?.showModal()}
         aria-label={t('enlargeImage', { project: projectTitle, index })}
-        className={`cursor-zoom-in focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
+        className={`cursor-zoom-in focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
           maxWidthPx ? 'mx-auto block max-w-full' : 'block w-full'
         }`}
       >
@@ -96,7 +96,7 @@ export default function GalleryLightbox({
             <button
               type="button"
               onClick={closeDialog}
-              className="cursor-pointer border border-brand-border px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-brand-text transition-colors duration-150 hover:border-brand-text focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+              className="cursor-pointer border border-brand-border px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-brand-text transition-colors duration-150 hover:border-brand-text focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
             >
               [ {t('close')} ]
             </button>
