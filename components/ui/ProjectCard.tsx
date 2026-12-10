@@ -34,7 +34,7 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
   return(
     <CornerBracketFrame className="h-full">
       <CardSpotlight className="h-full">
-      <article className="relative grid h-full border border-brand-border bg-brand-surface card-treatment has-[a:focus-visible]:outline-none has-[a:focus-visible]:ring-1 has-[a:focus-visible]:ring-brand-accent">
+      <article className="relative grid h-full border border-brand-border bg-brand-surface card-treatment has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-brand-accent has-[a:focus-visible]:outline-offset-2">
         {image && (
         <div className="relative w-full aspect-4/3">
             <Image src={image} alt={title} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />

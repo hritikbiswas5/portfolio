@@ -13,6 +13,7 @@ import Divider from '@/components/ui/Divider'
 import MotionReveal from '@/components/shared/MotionReveal'
 import { buttonVariants } from '@/components/ui/Button'
 import TechnologyTag from '@/components/ui/TechnologyTag'
+import CornerBracketFrame from '@/components/ui/CornerBracketFrame'
 import PortableTextCaseStudy from '@/components/projects/PortableTextCaseStudy'
 import TimelineEntry from '@/components/about/TimelineEntry'
 import client, { getSiteSettings } from '@/lib/sanity'
@@ -194,17 +195,19 @@ export default async function AboutPage({
                 )}
               </div>
               {photoUrl && (
-                <figure className="border border-brand-border bg-brand-surface card-treatment overflow-hidden">
-                  <div className="relative w-full aspect-4/5">
-                    <Image
-                      src={photoUrl}
-                      alt={photoAlt}
-                      fill
-                      sizes="(max-width:768px) 100vw, 400px"
-                      className="object-cover"
-                    />
-                  </div>
-                </figure>
+                <CornerBracketFrame>
+                  <figure className="overflow-hidden border border-brand-border bg-brand-surface card-treatment">
+                    <div className="relative aspect-4/5 w-full">
+                      <Image
+                        src={photoUrl}
+                        alt={photoAlt}
+                        fill
+                        sizes="(max-width:768px) 100vw, 400px"
+                        className="object-cover brightness-90 contrast-105"
+                      />
+                    </div>
+                  </figure>
+                </CornerBracketFrame>
               )}
             </div>
             {areasOfInterest.length > 0 && (

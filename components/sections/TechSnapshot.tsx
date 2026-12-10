@@ -33,7 +33,7 @@ export default function TechSnapshot({tags,label,title}:Props){
    <SectionHeader label={label} title={title} />
    {showMarquee ? (
      <div
-      className="mt-8 marquee-mask overflow-x-hidden overflow-y-visible py-2"
+      className="mt-8 marquee-mask overflow-x-hidden overflow-y-visible px-3 py-2"
       tabIndex={0}
       role="group"
       aria-label={t('tech.ariaLabel')}

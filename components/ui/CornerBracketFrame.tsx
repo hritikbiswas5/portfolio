@@ -9,12 +9,17 @@ type CornerBracketFrameProps = {
 }
 
 const brackets = [
-  "left-[2px] top-[2px] origin-top-left border-l border-t",
-  "right-[2px] top-[2px] origin-top-right border-r border-t",
-  "bottom-[2px] left-[2px] origin-bottom-left border-b border-l",
-  "bottom-[2px] right-[2px] origin-bottom-right border-b border-r"
+  "-left-[2px] -top-[2px] origin-top-left border-l border-t",
+  "-right-[2px] -top-[2px] origin-top-right border-r border-t",
+  "-bottom-[2px] -left-[2px] origin-bottom-left border-b border-l",
+  "-bottom-[2px] -right-[2px] origin-bottom-right border-b border-r"
 ]
 
+/**
+ * Wraps content with four corner marks drawn 2px outside the frame edge so
+ * they frame the card instead of overlapping media. Ancestors must not clip
+ * horizontally (`overflow-hidden`), or the outer marks get cut off.
+ */
 export default function CornerBracketFrame({ children, className = "" }: CornerBracketFrameProps) {
   const reduce = useReducedMotion()
   const [focused, setFocused] = useState(false)
