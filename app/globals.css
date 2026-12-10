@@ -169,6 +169,15 @@ code, .mono {
   .tech-marquee { animation: none !important }
 }
 
+/* Smooth in-page anchor scrolling (e.g. the hero CONTACT button): native
+   scroll-behavior gives an accelerate/decelerate glide and the browser
+   interrupts it cleanly if the user scrolls. Instant under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Ambient light — hero only. Soft gradient stops (no blur), transform-only drift. */
 .ambient-layer {
   position: absolute;

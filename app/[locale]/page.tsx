@@ -68,6 +68,10 @@ export default async function HomePage({
       label: home?.primaryCtaLabel,
       href: home?.primaryCtaLink
     },
+    contactCta: {
+      label: t('heroContact'),
+      href: '#contact'
+    },
     metadata: [
       `${t('metadata.statusLabel')}: ${settings?.status}`,
       `${t('metadata.locationLabel')}: ${settings?.location}`,

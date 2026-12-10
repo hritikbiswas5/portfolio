@@ -72,6 +72,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${archivo.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>

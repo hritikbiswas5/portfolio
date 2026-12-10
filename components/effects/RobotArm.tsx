@@ -11,8 +11,18 @@ import {
 } from 'framer-motion'
 import CornerBracketFrame from '@/components/ui/CornerBracketFrame'
 
-const VB_W = 400
-const VB_H = 320
+// ViewBox cropped to the drawn content: base left edge x = 60, reach-arc
+// endpoint x = SHOULDER_X + R_MAX = 338, vertical reference line top at
+// y = 20, hatching down to GROUND_Y + 8 = 288. The origin sits 12 units left
+// and above the content (VIEW_X0 = 48, VIEW_Y0 = 14), for ~1.5× fill of the
+// old 400×320 box. Strokes stay 1px at any scale via vector-effect on every
+// element.
+const VIEW_X0 = 48
+const VIEW_Y0 = 14
+const VIEW_W = 302
+const VIEW_H = 286
+// Right edge of the cropped box; the J1/J2/J3 readouts anchor here.
+const VB_W = VIEW_X0 + VIEW_W
 const GROUND_Y = 280
 // Shoulder pivot (≈30% of the view width).
 const SHOULDER_X = 120
@@ -221,29 +231,36 @@ export default function RobotArm() {
   const k = INITIAL_KIN
 
   return (
-    <CornerBracketFrame className="w-full lg:h-full">
+    <CornerBracketFrame className="w-full h-full">
       <div
         ref={panelRef}
         aria-hidden="true"
-        className="relative flex w-full flex-col touch-pan-y select-none border border-brand-border bg-brand-surface card-treatment lg:h-full"
+        className="relative flex w-full flex-col touch-pan-y select-none border border-brand-border bg-brand-surface card-treatment h-full"
         onPointerMove={onArmPointerMove}
         onPointerUp={onArmPointerEnd}
         onPointerCancel={onArmPointerEnd}
         onPointerLeave={onArmPointerEnd}
       >
         <div className="flex items-center justify-between border-b border-brand-border px-4 py-2">
-          <span aria-hidden className="h-1.5 w-1.5 bg-brand-terminal" />
+          <span aria-hidden className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 bg-brand-terminal" />
+            <span className="font-mono text-xs uppercase tracking-widest text-brand-muted-readable">[ KINEMATICS · LIVE ]</span>
+          </span>
           <span aria-hidden className="flex gap-1">
             <span className="h-2 w-px bg-brand-border" />
             <span className="h-2 w-px bg-brand-border" />
             <span className="h-2 w-px bg-brand-border" />
           </span>
         </div>
-        <svg
-          viewBox={`0 0 ${VB_W} ${VB_H}`}
-          className="block h-70 w-full lg:h-full"
-          aria-hidden="true"
-        >
+        {/* Absolute fill: an intrinsic-aspect SVG as a flex child would grow
+            the grid row; wrapping it keeps the panel height driven by the
+            left column (lg) or the mobile cap. */}
+        <div className="relative min-h-0 flex-1">
+          <svg
+            viewBox={`${VIEW_X0} ${VIEW_Y0} ${VIEW_W} ${VIEW_H}`}
+            className="absolute inset-0 block h-full w-full"
+            aria-hidden="true"
+          >
           {/* reference grid */}
           <line
             x1="0"
@@ -371,16 +388,17 @@ export default function RobotArm() {
             </g>
           </g>
           {/* J1/J2/J3 readouts (updated via textContent, no re-render) */}
-          <text ref={j1Ref} x={VB_W - 16} y="30" textAnchor="end" fontSize="12" fill="var(--color-muted-readable)" className="font-mono">
+          <text ref={j1Ref} x={VB_W - 12} y="44" textAnchor="end" fontSize="12" fill="var(--color-muted-readable)" className="font-mono">
             {`J1 ${Math.round(k.j1)}°`}
           </text>
-          <text ref={j2Ref} x={VB_W - 16} y="48" textAnchor="end" fontSize="12" fill="var(--color-muted-readable)" className="font-mono">
+          <text ref={j2Ref} x={VB_W - 12} y="62" textAnchor="end" fontSize="12" fill="var(--color-muted-readable)" className="font-mono">
             {`J2 ${Math.round(k.j2)}°`}
           </text>
-          <text ref={j3Ref} x={VB_W - 16} y="66" textAnchor="end" fontSize="12" fill="var(--color-muted-readable)" className="font-mono">
+          <text ref={j3Ref} x={VB_W - 12} y="80" textAnchor="end" fontSize="12" fill="var(--color-muted-readable)" className="font-mono">
             {`J3 ${Math.round(k.w)}°`}
           </text>
-        </svg>
+          </svg>
+        </div>
       </div>
     </CornerBracketFrame>
   )

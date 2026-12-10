@@ -112,11 +112,15 @@ disciplined. Status: **live** = in the codebase, **planned** = not yet built.
 - Desktop: tracks the pointer over the hero. Touch: tracks the finger on the arm container
   only (`touch-action: pan-y`, vertical scroll is never blocked). After about 1.5s without
   input, or when the pointer leaves, it runs a slow autonomous sweep. Pauses off-screen.
-- Layout: at `lg+` the arm panel sits alone in the right column (fixed height, vertically
-  centered, independent of the card text) while the info card sits under the heading in the
-  left column; below `lg` it stacks full-width under the card. It never overlaps the heading.
+- Layout: at `lg+` the arm panel is the hero's sole framed element, occupying the right grid
+  column (`lg:h-full`, top-aligned with the heading's cap line and bottom-aligned with the
+  info block). Below `lg` it stacks under the info block, full-width, capped at
+  `h-[280px] sm:h-[320px]`. The left column's info block is de-carded: plain text with a
+  `1px` left border (`border-l border-brand-border`) and `max-w-[480px]`, no surface, no
+  card shadow. It never overlaps the heading.
 - Reduced motion: fixed pose, no tracking, no sweep. Decorative: `aria-hidden`.
-- A static terminal-green status dot is allowed on its panel.
+- The panel's header strip carries a static terminal-green status dot and a decorative
+  `[ KINEMATICS · LIVE ]` label (mono, `brand-muted-readable`, `aria-hidden`).
 
 ### Telemetry strip (live)
 - Extends the metadata strip with a live `Europe/Berlin` clock and a scroll-progress readout.

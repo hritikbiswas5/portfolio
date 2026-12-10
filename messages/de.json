@@ -46,7 +46,8 @@
     "contact": {
       "label": "KONTAKT",
       "resumeLabel": "Lebenslauf ansehen"
-    }
+    },
+    "heroContact": "Kontakt"
   },
   "footer": {
     "githubAriaLabel": "GitHub-Profil",

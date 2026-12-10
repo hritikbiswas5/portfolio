@@ -19,7 +19,7 @@ type ContactSectionProps = {
 
 export default function ContactSection({ heading, description, buttonLabel, email, resume, resumeLabel, label, locale }: ContactSectionProps) {
   return (
-    <Section>
+    <Section id="contact" className="scroll-mt-16">
       <MotionReveal>
       <div className="text-center">
         <SectionHeader label={label} title={heading ?? ''} />

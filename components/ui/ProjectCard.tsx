@@ -34,7 +34,7 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
   return(
     <CornerBracketFrame className="h-full">
       <CardSpotlight className="h-full">
-      <article className="grid h-full border border-brand-border bg-brand-surface card-treatment">
+      <article className="relative grid h-full border border-brand-border bg-brand-surface card-treatment has-[a:focus-visible]:outline-none has-[a:focus-visible]:ring-1 has-[a:focus-visible]:ring-brand-accent">
         {image && (
         <div className="relative w-full aspect-4/3">
             <Image src={image} alt={title} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
@@ -56,7 +56,7 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
           </div>
         )}
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
-          <span className="min-w-0">[ {statusLabel}: {status} ]</span>
+          <span className="min-w-0" aria-label={`${statusLabel}: ${status}`}>[ {statusLabel}: {status} ]</span>
           <LinkArrow className="shrink-0" href={href}>{linkLabel}</LinkArrow>
         </div>
        </div>
