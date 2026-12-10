@@ -27,7 +27,7 @@ export default function HeroSection({title,subtitle,description,cta,contactCta,m
          <HeadingDecode text={title} />
         ) : null}
       </h1>
-      <div className="mt-8 max-w-[480px] border-l border-brand-border pl-4 sm:pl-5">
+      <div className="mt-8 max-w-120 border-l border-brand-border pl-4 sm:pl-5">
        <p className="font-mono text-sm uppercase tracking-widest text-brand-muted-readable">
         {subtitleText}
        </p>
@@ -44,7 +44,7 @@ export default function HeroSection({title,subtitle,description,cta,contactCta,m
        </div>
       </div>
      </div>
-     <div className="h-[280px] min-w-0 sm:h-[320px] lg:h-full">
+     <div className="h-70 min-w-0 sm:h-80 lg:h-full">
       <RobotArm />
      </div>
     </div>
