@@ -151,9 +151,7 @@
     "closingLabel": "KONTAKT",
     "closingTitle": "Kontakt aufnehmen",
     "contactButton": "Kontaktieren",
-    "resumeLabel": "Lebenslauf ansehen",
-    "githubLabel": "GitHub",
-    "linkedinLabel": "LinkedIn"
+    "resumeLabel": "Lebenslauf ansehen"
   },
   "cv": {
     "label": "LEBENSLAUF",

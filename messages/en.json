@@ -151,9 +151,7 @@
     "closingLabel": "CONTACT",
     "closingTitle": "Get in Touch",
     "contactButton": "Contact",
-    "resumeLabel": "View CV",
-    "githubLabel": "GitHub",
-    "linkedinLabel": "LinkedIn"
+    "resumeLabel": "View CV"
   },
   "cv": {
     "label": "CV",

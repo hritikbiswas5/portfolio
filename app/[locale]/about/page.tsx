@@ -35,8 +35,6 @@ type SiteSettings = {
   resume?: string
   ogImageUrl?: string
   email?: string
-  github?: string
-  linkedin?: string
   siteTitle?: string
   siteDescription?: string
 } | null
@@ -428,11 +426,11 @@ export default async function AboutPage({
       {/* Closing */}
       <Section>
         <MotionReveal>
-          <div className="space-y-4">
+          <div className="space-y-4 text-center">
             <SectionLabel label={t('closingLabel')} />
             <h2 className="text-4xl md:text-5xl font-bold">{t('closingTitle')}</h2>
             <Divider />
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap justify-center gap-3">
               {settings?.email && (
                 <a href={`mailto:${settings.email}`} className={buttonVariants({ variant: 'primary' })}>
                   {t('contactButton')}
@@ -446,26 +444,6 @@ export default async function AboutPage({
                 >
                   {t('resumeLabel')}
                 </Link>
-              )}
-              {settings?.github && (
-                <a
-                  href={settings.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonVariants({ variant: 'secondary' })}
-                >
-                  {t('githubLabel')}
-                </a>
-              )}
-              {settings?.linkedin && (
-                <a
-                  href={settings.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonVariants({ variant: 'secondary' })}
-                >
-                  {t('linkedinLabel')}
-                </a>
               )}
             </div>
           </div>
