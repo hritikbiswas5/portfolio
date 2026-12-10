@@ -103,6 +103,31 @@ html[data-decode='pending'] [data-decode-visual] {
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
 }
 
+/* Gallery lightbox. The native dialog's ::backdrop is the only background
+   behind the panel; the panel itself stays transparent so the backdrop's
+   token-derived tint shows through its padding. */
+.gallery-dialog {
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: 90vw;
+}
+
+.gallery-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-brand-bg) 94%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-dialog[open] {
+    animation: gallery-dialog-in 120ms ease-out;
+  }
+}
+
+@keyframes gallery-dialog-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 html,
 body {
   background: var(--color-bg);

@@ -71,26 +71,27 @@
     "yearLabel": "JAHR",
     "categoryLabel": "KATEGORIE",
     "detail": {
+      "backToProjects": "Zurück zu den Projekten",
       "overviewLabel": "ÜBERSICHT",
       "overviewTitle": "Überblick",
       "problemLabel": "PROBLEM",
       "problemTitle": "Problemstellung",
-      "caseStudyLabel": "FALLSTUDIE",
       "caseStudyTitle": "Fallstudie",
-      "technologiesLabel": "STACK",
-      "technologiesTitle": "Technologien",
+      "toolsLabel": "STACK",
+      "toolsTitle": "Tools",
+      "technologiesLabel": "TECHNOLOGIE",
       "skillsLabel": "SKILLS",
-      "skillsTitle": "Gezeigte Fähigkeiten",
       "galleryLabel": "GALERIE",
       "galleryTitle": "Galerie",
-      "linksLabel": "LINKS",
-      "linksTitle": "Links",
-      "metaLabel": "DETAILS",
-      "metaTitle": "Projekt-Details",
+      "gallery": {
+        "play": "Abspielen",
+        "pause": "Pause",
+        "enlargeImage": "Bild {index} von {project} vergrößern",
+        "close": "Schließen"
+      },
       "role": "ROLLE",
       "teamSize": "TEAM",
-      "teamSizeSingular": "Person",
-      "teamSizePlural": "Personen",
+      "teamSizeValue": "{count, plural, =1 {# Person} other {# Personen}}",
       "duration": "DAUER",
       "links": {
         "github": "GitHub",
@@ -98,9 +99,7 @@
         "documentation": "Dokumentation",
         "publication": "Publikation"
       },
-      "previous": "Vorheriges Projekt",
-      "next": "Nächstes Projekt",
-      "navAriaLabel": "Projekt-Navigation"
+      "nextProjectLabel": "NÄCHSTES PROJEKT"
     },
     "status": {
       "Completed": "Abgeschlossen",

@@ -330,13 +330,17 @@ Suggested structure:
 * Results  
 * Lessons Learned
 
+The H2 headings of the Portable Text define the display rows of the project
+detail page: every H2 becomes a row title and the blocks up to the next H2
+form the row body. Content before the first H2 renders as an intro row under
+the generic "Case Study" title.
+
 ---
 
 ## **Media**
 
 * Cover Image  
-* Gallery  
-* Video
+* Gallery (array of images and short videos; each item has a localized alt or description, an optional localized caption, and — for videos — an optional poster image)
 
 ---
 

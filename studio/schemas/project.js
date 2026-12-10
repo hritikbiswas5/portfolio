@@ -20,8 +20,17 @@ export default defineType({
     defineField({name:'duration',type:'localizedString'}),
     defineField({name:'caseStudy',type:'localizedPortableText'}),
     defineField({name:'coverImage',type:'image'}),
-    defineField({name:'gallery',type:'array',of:[{type:'image'}]}),
-    defineField({name:'video',type:'url'}),
+    defineField({name:'gallery',type:'array',of:[
+      {type:'image',options:{hotspot:true},fields:[
+        defineField({name:'alt',type:'localizedString'}),
+        defineField({name:'caption',type:'localizedString'})
+      ]},
+      {name:'galleryVideo',title:'Video',type:'file',options:{accept:'video/mp4,video/webm'},description:'Short clip, max ~10 MB, 720p, no audio. Loops silently.',fields:[
+        defineField({name:'description',type:'localizedString'}),
+        defineField({name:'caption',type:'localizedString'}),
+        defineField({name:'poster',type:'image'})
+      ]}
+    ]}),
     defineField({name:'github',type:'url'}),
     defineField({name:'liveDemo',type:'url'}),
     defineField({name:'documentation',type:'url'}),

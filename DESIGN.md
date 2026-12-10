@@ -203,6 +203,17 @@ Spacing: `py-24` desktop, `py-14` mobile. Card gap: `gap-6`.
 
 The Contact section centers its label, title and divider as the closing call to action; this is the only centered section.
 
+### Case study rows
+
+Project detail pages lay out their content as a stack of scannable rows instead
+of full-width sections. Each row is `1px` border-top, title left in 4 columns
+and content right in 8 (`md:grid-cols-12`), stacked single-column below `md`.
+Row titles are archivo, uppercase, weight 700, `1.75rem` at `md` and up
+(long German titles wrap cleanly in the narrow column). The hero media block
+(the first gallery item, contained at its native size) replaces the cover image
+on detail pages; the cover image stays for project cards and SEO, and media is
+never rendered wider than its native size.
+
 ## Motion
 
 - Section entry: `whileInView`, opacity 0→1, y 20→0, `0.4s` easeOut, once.

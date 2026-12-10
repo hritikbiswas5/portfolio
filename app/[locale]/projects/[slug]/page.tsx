@@ -1,26 +1,31 @@
-import Image from 'next/image'
 import type { Metadata } from 'next'
+import type { PortableTextBlock } from '@portabletext/react'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
-import { Link } from '@/i18n/navigation'
 import { localeAlternates } from '@/lib/metadata'
 import Section from '@/components/layout/Section'
-import SectionLabel from '@/components/ui/SectionLabel'
-import Divider from '@/components/ui/Divider'
-import Grid from '@/components/layout/Grid'
 import MotionReveal from '@/components/shared/MotionReveal'
-import { buttonVariants } from '@/components/ui/Button'
-import TechnologyTag from '@/components/ui/TechnologyTag'
-import PortableTextCaseStudy from '@/components/projects/PortableTextCaseStudy'
+import ProjectHeader from '@/components/projects/ProjectHeader'
+import ProjectHeroMedia from '@/components/projects/ProjectHeroMedia'
+import ProjectGallery, { type GalleryItem } from '@/components/projects/ProjectGallery'
+import ContentRows, { type ContentRow } from '@/components/projects/ContentRows'
+import NextProject from '@/components/projects/NextProject'
+import { splitCaseStudy } from '@/lib/splitCaseStudy'
 import client from '@/lib/sanity'
-import { projectBySlugQuery, projectSlugsQuery } from '@/lib/queries'
+import { projectBySlugQuery, projectSlugsQuery, nextProjectQuery } from '@/lib/queries'
 import { enumLabel } from '@/lib/localize'
 
-type PrevNext = {
-  slug: string
+type ProjectLink = {
   title: string
+  slug: string
+  coverImage?: string
+}
+
+type NextCandidates = {
+  next: ProjectLink | null
+  first: ProjectLink | null
 } | null
 
 type Project = {
@@ -37,9 +42,11 @@ type Project = {
   status?: string
   category?: string
   year?: number
-  caseStudy?: unknown
+  caseStudy?: PortableTextBlock[]
   coverImage?: string
-  gallery?: { url: string }[]
+  coverWidth?: number | null
+  coverHeight?: number | null
+  gallery?: GalleryItem[]
   github?: string
   liveDemo?: string
   documentation?: string
@@ -47,8 +54,6 @@ type Project = {
   seoTitle?: string
   seoDescription?: string
   seoImage?: string
-  previous?: PrevNext
-  next?: PrevNext
 }
 
 export async function generateStaticParams() {
@@ -95,33 +100,30 @@ export default async function ProjectDetailPage({
     notFound()
   }
 
-  const [project, t, detail] = await Promise.all([
+  const [project, t, detail, nextCandidates] = await Promise.all([
     client.fetch(projectBySlugQuery, { slug, locale }),
     getTranslations('projects'),
-    getTranslations('projects.detail')
+    getTranslations('projects.detail'),
+    client.fetch(nextProjectQuery, { slug, locale })
   ])
 
   if (!project) {
     notFound()
   }
 
-  const meta = (label: string, value?: string | number) =>
-    value != null && value !== '' ? `[ ${label}: ${value} ]` : null
-
   const status = project.status ? enumLabel(t, 'status', project.status) : undefined
   const category = project.category ? enumLabel(t, 'category', project.category) : undefined
-  const teamSize = project.teamSize != null
-    ? `${project.teamSize} ${project.teamSize === 1 ? detail('teamSizeSingular') : detail('teamSizePlural')}`
-    : undefined
 
-  const metadataSegments = [
-    meta(t('statusLabel'), status),
-    meta(t('yearLabel'), project.year),
-    meta(t('categoryLabel'), category),
-    meta(detail('role'), project.role),
-    meta(detail('duration'), project.duration),
-    meta(detail('teamSize'), teamSize)
-  ].filter(Boolean) as string[]
+  const facts: ({ label: string; value: string } | null)[] = [
+    status ? { label: t('statusLabel'), value: status } : null,
+    category ? { label: t('categoryLabel'), value: category } : null,
+    project.year != null ? { label: t('yearLabel'), value: String(project.year) } : null,
+    project.role ? { label: detail('role'), value: project.role } : null,
+    project.duration ? { label: detail('duration'), value: project.duration } : null,
+    project.teamSize != null
+      ? { label: detail('teamSize'), value: detail('teamSizeValue', { count: project.teamSize }) }
+      : null
+  ]
 
   const links = [
     { href: project.github, label: detail('links.github') },
@@ -130,213 +132,98 @@ export default async function ProjectDetailPage({
     { href: project.publication, label: detail('links.publication') }
   ].filter(({ href }) => Boolean(href)) as { href: string; label: string }[]
 
-  const gallery = project.gallery ?? []
-  const coverUrl = project.coverImage
+  const gallery = (project.gallery ?? []).filter(Boolean)
+  const heroItem = gallery.length > 0 ? gallery[0] : null
+  const remainingItems = gallery.slice(1)
 
-  const navItem = (direction: 'previous' | 'next', item: PrevNext) => {
-    if (!item) return null
-    return (
-      <Link
-        href={`/projects/${item.slug}`}
-        className="group border border-brand-border bg-brand-surface card-treatment p-6 transition-colors hover:border-brand-text focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-      >
-        <span className="font-mono text-xs uppercase tracking-widest text-brand-muted-readable transition-colors group-hover:text-brand-text">
-          {detail(direction)}
-        </span>
-        <span className="mt-2 block font-mono text-sm break-words">
-          {item.title} →
-        </span>
-      </Link>
-    )
+  // Case study rows: every h2 splits the Portable Text into a display row;
+  // blocks before the first h2 form an intro row titled `caseStudy`.
+  const rows: ContentRow[] = []
+  if (project.overview) {
+    rows.push({ id: 'overview', kind: 'text', title: detail('overviewTitle'), label: detail('overviewLabel'), text: project.overview })
   }
+  if (project.problemStatement) {
+    rows.push({ id: 'problem', kind: 'text', title: detail('problemTitle'), label: detail('problemLabel'), text: project.problemStatement })
+  }
+  if (Array.isArray(project.caseStudy) && project.caseStudy.length > 0) {
+    const caseStudyRows = splitCaseStudy(
+      project.caseStudy,
+      detail('caseStudyTitle'),
+      rows.map(row => row.id)
+    )
+    for (const row of caseStudyRows) {
+      rows.push({ id: row.id, kind: 'caseStudy', title: row.title, blocks: row.blocks })
+    }
+  }
+  const techGroups = [
+    ...(project.technologies?.length ? [{ label: detail('technologiesLabel'), items: project.technologies }] : []),
+    ...(project.skills?.length ? [{ label: detail('skillsLabel'), items: project.skills }] : [])
+  ]
+  if (techGroups.length > 0) {
+    rows.push({ id: 'tools', kind: 'tags', title: detail('toolsTitle'), label: detail('toolsLabel'), groups: techGroups })
+  }
+
+  const candidates = nextCandidates as NextCandidates | null
+  // The next project by order, wrapping to the first when the current one is
+  // last. `first` is never the current project (it is excluded in the query),
+  // so a project without an order value renders no card.
+  const nextProject: ProjectLink | null =
+    candidates?.next ?? (candidates?.first ?? null)
+
+  const showNext =
+    nextProject != null && nextProject.slug !== project.slug
 
   return (
     <>
-      {/* Header */}
-      <Section bordered={false}>
-        <MotionReveal>
-          <div className="space-y-6">
-            <h1 className="text-4xl md:text-5xl font-bold break-words">
-              {project.title}
-            </h1>
-            {project.shortDescription && (
-              <p className="max-w-2xl font-sans text-lg md:text-xl leading-relaxed text-brand-muted-readable">
-                {project.shortDescription}
-              </p>
-            )}
-            {metadataSegments.length > 0 && (
-              <div className="w-full border-t border-b border-brand-border py-3 px-4">
-                <p className="font-mono text-xs md:text-sm uppercase tracking-widest text-brand-muted-readable">
-                  {metadataSegments.join(' · ')}
-                </p>
-              </div>
-            )}
-          </div>
-        </MotionReveal>
-      </Section>
+      {/* Header + hero media: one top-level region so the page is a single
+          full-width column with no double padding. */}
+      <div className="mx-auto max-w-360 px-6">
+        <ProjectHeader
+          backLabel={detail('backToProjects')}
+          title={project.title}
+          shortDescription={project.shortDescription}
+          facts={facts}
+          technologies={project.technologies}
+          links={links}
+        />
+        {/* Hero media (first gallery item, or the cover as fallback) */}
+        <div className="py-10 md:py-12">
+          <ProjectHeroMedia
+            hero={heroItem}
+            coverUrl={project.coverImage}
+            coverWidth={project.coverWidth}
+            coverHeight={project.coverHeight}
+            projectTitle={project.title}
+          />
+        </div>
+      </div>
 
-      {/* Cover */}
-      {coverUrl && (
-        <Section>
+      {/* Case study rows */}
+      {rows.length > 0 && (
+        <ContentRows rows={rows} projectTitle={project.title} />
+      )}
+
+      {/* The last row carries the stack's border-bottom, so the sections that
+          follow it drop their own border-top (2px otherwise). */}
+      {/* Gallery (remaining items) */}
+      {remainingItems.length > 0 && (
+        <Section bordered={rows.length === 0}>
           <MotionReveal>
-            <div className="border border-brand-border bg-brand-surface card-treatment">
-              <div className="relative w-full aspect-16/9">
-                <Image
-                  src={coverUrl}
-                  alt={project.title}
-                  fill
-                  sizes="100vw"
-                  priority
-                  className="object-cover"
-                />
-              </div>
-            </div>
+            <ProjectGallery
+              label={detail('galleryLabel')}
+              title={detail('galleryTitle')}
+              items={remainingItems}
+              projectTitle={project.title}
+            />
           </MotionReveal>
         </Section>
       )}
 
-      {/* Overview */}
-      {project.overview && (
-        <Section>
+      {/* Next project */}
+      {showNext && nextProject && (
+        <Section bordered={!(rows.length > 0 || remainingItems.length > 0)}>
           <MotionReveal>
-            <div className="space-y-4">
-              <SectionLabel label={detail('overviewLabel')} />
-              <h2 className="text-4xl md:text-5xl font-bold">{detail('overviewTitle')}</h2>
-              <Divider />
-              <p className="max-w-3xl font-sans text-base md:text-lg leading-relaxed text-brand-text">
-                {project.overview}
-              </p>
-            </div>
-          </MotionReveal>
-        </Section>
-      )}
-
-      {/* Problem statement */}
-      {project.problemStatement && (
-        <Section>
-          <MotionReveal>
-            <div className="space-y-4">
-              <SectionLabel label={detail('problemLabel')} />
-              <h2 className="text-4xl md:text-5xl font-bold">{detail('problemTitle')}</h2>
-              <Divider />
-              <p className="max-w-3xl font-sans text-base md:text-lg leading-relaxed text-brand-text">
-                {project.problemStatement}
-              </p>
-            </div>
-          </MotionReveal>
-        </Section>
-      )}
-
-      {/* Case study */}
-      {Array.isArray(project.caseStudy) && project.caseStudy.length > 0 && (
-        <Section>
-          <MotionReveal>
-            <div className="space-y-4">
-              <SectionLabel label={detail('caseStudyLabel')} />
-              <h2 className="text-4xl md:text-5xl font-bold">{detail('caseStudyTitle')}</h2>
-              <Divider />
-              <div className="max-w-3xl space-y-6">
-                <PortableTextCaseStudy value={project.caseStudy} altFallback={project.title} />
-              </div>
-            </div>
-          </MotionReveal>
-        </Section>
-      )}
-
-      {/* Technologies and skills */}
-      {((project.technologies?.length ?? 0) > 0 || (project.skills?.length ?? 0) > 0) && (
-        <Section>
-          <MotionReveal>
-            <div className="space-y-4">
-              <SectionLabel label={detail('technologiesLabel')} />
-              <h2 className="text-4xl md:text-5xl font-bold">{detail('technologiesTitle')}</h2>
-              <Divider />
-              <div className="space-y-6">
-                {(project.technologies?.length ?? 0) > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies!.map(technology => (
-                      <TechnologyTag key={technology} label={technology} />
-                    ))}
-                  </div>
-                )}
-                {(project.skills?.length ?? 0) > 0 && (
-                  <div>
-                    <SectionLabel label={detail('skillsLabel')} />
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {project.skills!.map(skill => (
-                        <TechnologyTag key={skill} label={skill} />
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </MotionReveal>
-        </Section>
-      )}
-
-      {/* Gallery */}
-      {gallery.length > 0 && (
-        <Section>
-          <MotionReveal>
-            <div className="space-y-4">
-              <SectionLabel label={detail('galleryLabel')} />
-              <h2 className="text-4xl md:text-5xl font-bold">{detail('galleryTitle')}</h2>
-              <Divider />
-              <Grid columns={2} className="mt-8">
-                {gallery.map((image, index) => (
-                  <div key={image.url} className="border border-brand-border bg-brand-surface card-treatment">
-                    <div className="relative w-full aspect-4/3">
-                      <Image
-                        src={image.url}
-                        alt={`${project.title} — ${index + 1}`}
-                        fill
-                        sizes="(max-width:768px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </Grid>
-            </div>
-          </MotionReveal>
-        </Section>
-      )}
-
-      {/* Links */}
-      {links.length > 0 && (
-        <Section>
-          <MotionReveal>
-            <div className="space-y-4">
-              <SectionLabel label={detail('linksLabel')} />
-              <h2 className="text-4xl md:text-5xl font-bold">{detail('linksTitle')}</h2>
-              <Divider />
-              <div className="flex flex-wrap gap-4">
-                {links.map(link => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={buttonVariants({ variant: 'secondary' })}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </MotionReveal>
-        </Section>
-      )}
-
-      {/* Previous / next */}
-      {(project.previous || project.next) && (
-        <Section>
-          <MotionReveal>
-            <nav aria-label={detail('navAriaLabel')} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {navItem('previous', project.previous)}
-              {navItem('next', project.next)}
-            </nav>
+            <NextProject label={detail('nextProjectLabel')} title={nextProject.title} slug={nextProject.slug} />
           </MotionReveal>
         </Section>
       )}
