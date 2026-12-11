@@ -1,6 +1,6 @@
 # Portfolio — Hritik Biswas
 
-Portfolio of Hritik Biswas, Automation & Robotics engineer. Live at `Live at [https://your-project.vercel.app](https://your-project.vercel.app)`.
+Portfolio of Hritik Biswas, Automation & Robotics engineer. Live at `Live at [hritikbiswas.vercel.app](https://hritikbiswas.vercel.app)`.
 
 ## Features
 
@@ -20,7 +20,7 @@ Next.js 16 App Router, TypeScript, Tailwind CSS v4, Sanity v3, next-intl v4, Fra
 Requires Node.js 20.9 or newer.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/hritikbiswas5/portfolio.git
 cd portfolio
 npm install
 copy .env.example .env.local
