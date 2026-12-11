@@ -22,7 +22,11 @@ export default function ContactSection({ heading, description, buttonLabel, emai
     <Section id="contact" className="scroll-mt-16">
       <MotionReveal>
       <div className="text-center">
-        <SectionHeader label={label} title={heading ?? ''} />
+        <SectionHeader
+          label={label}
+          title={heading ?? ''}
+          titleClassName="text-[clamp(1.5rem,7.5vw,2.5rem)] md:text-[3rem] text-balance"
+        />
         <p className="font-sans text-brand-muted-readable text-base md:text-lg max-w-xl mx-auto mt-4">
           {description}
         </p>

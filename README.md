@@ -1,6 +1,6 @@
 # Portfolio — Hritik Biswas
 
-Portfolio of Hritik Biswas, Automation & Robotics engineer. Live at `Live at [hritikbiswas.vercel.app](https://hritikbiswas.vercel.app)`.
+Portfolio of Hritik Biswas, Automation & Robotics engineer. Live at [hritikbiswas.vercel.app](https://hritikbiswas.vercel.app).
 
 ## Features
 
