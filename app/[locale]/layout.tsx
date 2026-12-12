@@ -34,7 +34,10 @@ export async function generateMetadata({
           images: [{ url: settings.ogImageUrl, width: 1200, height: 630 }]
         }
       : undefined,
-    alternates: localeAlternates(locale, '/')
+    alternates: localeAlternates(locale, '/'),
+    verification: {
+      google: '-JemLfIzlqUSeE5yBOa7M99hv9ZM9eeZTbH5ELSx4MM'
+    }
   }
 }
 
