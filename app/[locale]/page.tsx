@@ -26,6 +26,7 @@ export async function generateMetadata({
 
   const title = home?.seoTitle ?? settings?.siteTitle ?? settings?.fullName ?? ''
   const description = home?.seoDescription ?? settings?.siteDescription
+  const image = home?.seoImage ?? settings?.ogImageUrl
 
   return {
     title,
@@ -34,8 +35,8 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      images: (home?.seoImage ?? settings?.defaultOgImage)
-        ? [home?.seoImage ?? settings?.defaultOgImage]
+      images: image
+        ? [{ url: image, width: 1200, height: 630, alt: title }]
         : undefined
     }
   }
