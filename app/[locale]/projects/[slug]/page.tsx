@@ -13,7 +13,7 @@ import ProjectGallery, { type GalleryItem } from '@/components/projects/ProjectG
 import ContentRows, { type ContentRow } from '@/components/projects/ContentRows'
 import NextProject from '@/components/projects/NextProject'
 import { splitCaseStudy } from '@/lib/splitCaseStudy'
-import client from '@/lib/sanity'
+import client, { getSiteSettings } from '@/lib/sanity'
 import { projectBySlugQuery, projectSlugsQuery, nextProjectQuery } from '@/lib/queries'
 import { enumLabel } from '@/lib/localize'
 
@@ -70,11 +70,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const project = (await client.fetch(projectBySlugQuery, { slug, locale })) as Project
+  const [project, settings] = await Promise.all([
+    client.fetch(projectBySlugQuery, { slug, locale }) as Promise<Project>,
+    getSiteSettings(locale)
+  ])
 
   const title = project?.seoTitle ?? project?.title ?? ''
   const description = project?.seoDescription ?? project?.shortDescription
-  const image = project?.seoImage ?? project?.coverImage
+  const image = project?.seoImage ?? settings?.ogImageUrl
 
   return {
     title,
@@ -83,7 +86,14 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      images: image ? [image] : undefined
+      images: image
+        ? [{ url: image, width: 1200, height: 630, alt: title }]
+        : undefined
+    },
+    twitter: {
+      images: image
+        ? [{ url: image, width: 1200, height: 630, alt: title }]
+        : undefined
     }
   }
 }

@@ -100,7 +100,7 @@ export async function generateMetadata({
 
   const title = about?.seoTitle ?? t('title') ?? settings?.siteTitle ?? settings?.fullName ?? ''
   const description = about?.seoDescription ?? settings?.siteDescription
-  const image = settings?.profilePhotoUrl ?? settings?.ogImageUrl
+  const image = settings?.ogImageUrl
 
   return {
     title,
@@ -109,7 +109,14 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      images: image ? [image] : undefined
+      images: image
+        ? [{ url: image, width: 1200, height: 630, alt: title }]
+        : undefined
+    },
+    twitter: {
+      images: image
+        ? [{ url: image, width: 1200, height: 630, alt: title }]
+        : undefined
     }
   }
 }
