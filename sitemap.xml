@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://hritikbiswas.vercel.app/en</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://hritikbiswas.vercel.app/en" />
+<xhtml:link rel="alternate" hreflang="de" href="https://hritikbiswas.vercel.app/de" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hritikbiswas.vercel.app/en" />
+</url>
+<url>
+<loc>https://hritikbiswas.vercel.app/en/projects</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://hritikbiswas.vercel.app/en/projects" />
+<xhtml:link rel="alternate" hreflang="de" href="https://hritikbiswas.vercel.app/de/projects" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hritikbiswas.vercel.app/en/projects" />
+</url>
+<url>
+<loc>https://hritikbiswas.vercel.app/en/about</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://hritikbiswas.vercel.app/en/about" />
+<xhtml:link rel="alternate" hreflang="de" href="https://hritikbiswas.vercel.app/de/about" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hritikbiswas.vercel.app/en/about" />
+</url>
+<url>
+<loc>https://hritikbiswas.vercel.app/de</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://hritikbiswas.vercel.app/en" />
+<xhtml:link rel="alternate" hreflang="de" href="https://hritikbiswas.vercel.app/de" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hritikbiswas.vercel.app/en" />
+</url>
+<url>
+<loc>https://hritikbiswas.vercel.app/de/projects</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://hritikbiswas.vercel.app/en/projects" />
+<xhtml:link rel="alternate" hreflang="de" href="https://hritikbiswas.vercel.app/de/projects" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hritikbiswas.vercel.app/en/projects" />
+</url>
+<url>
+<loc>https://hritikbiswas.vercel.app/de/about</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://hritikbiswas.vercel.app/en/about" />
+<xhtml:link rel="alternate" hreflang="de" href="https://hritikbiswas.vercel.app/de/about" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hritikbiswas.vercel.app/en/about" />
+</url>
+<url>
+<loc>https://hritikbiswas.vercel.app/en/projects/simaas</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://hritikbiswas.vercel.app/en/projects/simaas" />
+<xhtml:link rel="alternate" hreflang="de" href="https://hritikbiswas.vercel.app/de/projects/simaas" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hritikbiswas.vercel.app/en/projects/simaas" />
+</url>
+<url>
+<loc>https://hritikbiswas.vercel.app/en/projects/iot-industrial-monitoring</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://hritikbiswas.vercel.app/en/projects/iot-industrial-monitoring" />
+<xhtml:link rel="alternate" hreflang="de" href="https://hritikbiswas.vercel.app/de/projects/iot-industrial-monitoring" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hritikbiswas.vercel.app/en/projects/iot-industrial-monitoring" />
+</url>
+<url>
+<loc>https://hritikbiswas.vercel.app/de/projects/simaas</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://hritikbiswas.vercel.app/en/projects/simaas" />
+<xhtml:link rel="alternate" hreflang="de" href="https://hritikbiswas.vercel.app/de/projects/simaas" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hritikbiswas.vercel.app/en/projects/simaas" />
+</url>
+<url>
+<loc>https://hritikbiswas.vercel.app/de/projects/iot-industrial-monitoring</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://hritikbiswas.vercel.app/en/projects/iot-industrial-monitoring" />
+<xhtml:link rel="alternate" hreflang="de" href="https://hritikbiswas.vercel.app/de/projects/iot-industrial-monitoring" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://hritikbiswas.vercel.app/en/projects/iot-industrial-monitoring" />
+</url>
+</urlset>
