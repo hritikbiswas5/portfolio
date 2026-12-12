@@ -12,9 +12,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // One entry per locale per route. The URL is the locale-prefixed canonical
   // (e.g. /en/about); alternates point at the same page in every locale plus
   // x-default, so the sitemap and the on-page hreflang stay in lockstep.
+  // Sitemap hreflang values must be absolute, so every path is resolved
+  // against getSiteUrl() here; page metadata keeps using relative paths that
+  // metadataBase resolves.
+  const absolute = (path: string) => new URL(path, base).toString()
+
   const entry = (locale: string, href: string) => {
-    const { canonical, languages } = localeAlternates(locale, href)
-    return { url: base.origin + canonical, alternates: { languages } }
+    // localeAlternates always returns path strings for these fields; the
+    // Metadata type additionally allows URL and descriptor forms we never emit.
+    const { canonical, languages } = localeAlternates(locale, href) as {
+      canonical: string
+      languages: Record<string, string>
+    }
+    const absoluteLanguages = Object.fromEntries(
+      Object.entries(languages).map(([lang, path]) => [lang, absolute(path)])
+    )
+    return { url: absolute(canonical), alternates: { languages: absoluteLanguages } }
   }
 
   const staticRoutes = routing.locales.flatMap(locale =>
