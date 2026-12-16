@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { buttonVariants } from '@/components/ui/Button'
+import SectionLabel from '@/components/ui/SectionLabel'
 
 export default function Error({
   reset
@@ -15,9 +16,7 @@ export default function Error({
     <section className="py-14 md:py-24">
       <div className="max-w-360 mx-auto px-6">
         <div className="mx-auto flex min-h-[60vh] max-w-2xl flex-col justify-center gap-6 border border-brand-border bg-brand-surface card-treatment p-8 md:p-12">
-          <span className="font-mono text-sm uppercase tracking-widest text-brand-accent">
-            [ {t('errorLabel')} ]
-          </span>
+          <SectionLabel label={t('errorLabel')} />
           <h1 className="text-4xl md:text-5xl font-bold break-words">
             {t('errorTitle')}
           </h1>

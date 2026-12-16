@@ -144,7 +144,7 @@ export default async function AboutPage({
   const presentLabel = t('present')
 
   const meta = (label: string, value?: string) =>
-    value ? `[ ${label}: ${value} ]` : null
+    value ? `${label}: ${value}` : null
 
   const headerMeta = [
     meta(t('meta.statusLabel'), settings?.status),

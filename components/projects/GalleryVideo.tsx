@@ -101,7 +101,7 @@ export default function GalleryVideo({
             onClick={() => setPaused(p => !p)}
             className="absolute bottom-2 right-2 cursor-pointer border border-brand-border bg-brand-surface px-2 py-1 font-mono text-[0.6875rem] uppercase tracking-widest text-brand-text transition-colors duration-150 hover:border-brand-text focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
           >
-            [{paused ? t('play') : t('pause')}]
+            {paused ? t('play') : t('pause')}
           </button>
         )}
       </div>

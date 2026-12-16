@@ -98,7 +98,7 @@ export default function GalleryLightbox({
               onClick={closeDialog}
               className="cursor-pointer border border-brand-border px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-brand-text transition-colors duration-150 hover:border-brand-text focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
             >
-              [ {t('close')} ]
+              {t('close')}
             </button>
           </div>
         </div>

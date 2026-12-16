@@ -57,7 +57,7 @@ export default function ProjectHeader({
                   fact && (
                     <div key={fact.label} className="border-t border-brand-border px-3 py-4 md:px-4">
                       <dt className="font-mono text-xs uppercase tracking-widest text-brand-muted-readable">
-                        [ {fact.label} ]
+                        {fact.label}
                       </dt>
                       <dd className="mt-2 font-sans text-sm leading-snug text-brand-text">
                         {fact.value}

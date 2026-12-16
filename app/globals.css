@@ -141,12 +141,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-archivo);
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-}
-
 code, .mono {
   font-family: var(--font-jetbrains-mono);
 }
@@ -372,6 +366,11 @@ code, .mono {
 }
 
 @layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-archivo);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+  }
   * {
     @apply border-border;
   }

@@ -27,8 +27,8 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
   const remainingTags=tags.length-visibleTags.length
 
   const metadataSegments=[
-    year!=null ? `[ ${yearLabel}: ${year} ]` : null,
-    category ? `[ ${categoryLabel}: ${category} ]` : null
+    year!=null ? `${yearLabel}: ${year}` : null,
+    category ? `${categoryLabel}: ${category}` : null
   ].filter(Boolean)
 
   return(
@@ -56,7 +56,7 @@ export default function ProjectCard({title,description,image,tags,status,href,ye
           </div>
         )}
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
-          <span className="min-w-0" aria-label={`${statusLabel}: ${status}`}>[ {statusLabel}: {status} ]</span>
+          <span className="min-w-0" aria-label={`${statusLabel}: ${status}`}>{statusLabel}: {status}</span>
           <LinkArrow className="shrink-0" href={href}>{linkLabel}</LinkArrow>
         </div>
        </div>

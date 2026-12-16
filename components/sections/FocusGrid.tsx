@@ -65,7 +65,7 @@ function FocusCard({title,content,readMoreLabel,showLessLabel}:FocusCardProps){
     <CornerBracketFrame>
       <CardSpotlight className="h-full">
       <motion.div layout className="bg-brand-surface border border-brand-border rounded-[2px] card-treatment p-4 flex flex-col h-full">
-        <h3 className="text-xs mb-4">[ {title} ]</h3>
+        <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-brand-muted-readable">{title}</h3>
         <motion.div layout style={{flex: '1 1 auto'}} className="relative overflow-hidden">
           <p ref={contentRef} className={`text-base text-brand-muted-readable leading-relaxed ${expanded ? '' : 'line-clamp-3'}`}>
             {content}

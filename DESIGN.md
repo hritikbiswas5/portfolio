@@ -167,15 +167,16 @@ Hover: translate `y: -2px`, plus the spotlight and scan sweep once built. No sha
   hover.
 
 ### Tags and badges
-`[ REACT ]` format. JetBrains Mono, uppercase, `1px` `brand-border`, `bg-brand-surface`,
+`NEXT.JS` format (plain text, no brackets). JetBrains Mono, uppercase, `1px` `brand-border`, `bg-brand-surface`,
 `py-1 px-2`.
 
 ### Section labels
-`[ PROJECTS ]` format. JetBrains Mono, uppercase, `brand-muted-readable`, no background, no border.
+`[PROJECTS]` format, with no inner spaces. JetBrains Mono, uppercase, wide tracking, `brand-muted-readable`, no background, no border.
 Appears above every section title.
+Square brackets are reserved for section labels and must not be used on tags, card labels, or metadata.
 
 ### Metadata strip
-`[ STATUS: AVAILABLE ] · [ LOC: DORTMUND, DE ]`, plus the live clock and scroll readout once
+`STATUS: AVAILABLE · LOC: DORTMUND, DE`, plus the live clock and scroll readout once
 built. JetBrains Mono, uppercase, `brand-muted-readable`, `1px` border top and bottom,
 separator ` · `. Used in the hero.
 

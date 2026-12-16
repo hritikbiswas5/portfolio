@@ -13,7 +13,7 @@ export default function TechnologyTag({ label, className }: TechnologyTagProps) 
         className
       )}
     >
-      [ {label} ]
+      {label}
     </span>
   )
 }

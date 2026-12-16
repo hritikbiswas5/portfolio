@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
+import TechnologyTag from '@/components/ui/TechnologyTag'
 import PortableTextCaseStudy from '@/components/projects/PortableTextCaseStudy'
 import type { CaseStudyRow } from '@/lib/splitCaseStudy'
 
@@ -92,12 +93,7 @@ export default function ContentRows({ rows, projectTitle }: Props) {
                           <SectionLabel label={group.label} />
                           <div className="mt-3 flex flex-wrap gap-2">
                             {group.items.map(item => (
-                              <span
-                                key={item}
-                                className="inline-flex border border-brand-border bg-brand-surface px-2 py-1 font-mono text-xs uppercase rounded-[2px]"
-                              >
-                                [ {item} ]
-                              </span>
+                              <TechnologyTag key={item} label={item} />
                             ))}
                           </div>
                         </div>

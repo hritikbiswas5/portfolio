@@ -244,7 +244,7 @@ export default function RobotArm() {
         <div className="flex items-center justify-between border-b border-brand-border px-4 py-2">
           <span aria-hidden className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 bg-brand-terminal" />
-            <span className="font-mono text-xs uppercase tracking-widest text-brand-muted-readable">[ KINEMATICS · LIVE ]</span>
+            <span className="font-mono text-xs uppercase tracking-widest text-brand-muted-readable">KINEMATICS · LIVE</span>
           </span>
           <span aria-hidden className="flex gap-1">
             <span className="h-2 w-px bg-brand-border" />

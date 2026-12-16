@@ -24,7 +24,7 @@ export default function NextProject({ label, title, slug }: Props) {
           <span className="flex items-center justify-between gap-6">
             <span className="min-w-0 space-y-2">
               <span className="block font-mono text-xs uppercase tracking-widest text-brand-muted-readable">
-                [ {label} ]
+                {label}
               </span>
               <span className="block text-2xl md:text-3xl font-bold break-words text-brand-text">
                 {title}
